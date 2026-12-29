@@ -1,0 +1,314 @@
+﻿南湖漫游　/　中国矿业大学南湖校区
+徐州　·　三维校园研究作品
+——————————————————
+
+本作品依据公开资料独立重建，非校方发布。三维坐标以米为单位。校内按校方航拍和开放地图校对。未取得建筑施工图、逐栋立面测绘或现场激光点云。建筑高度、屋顶、内院、室内陈设、局部道路及照明包含推定。镜湖周边标高和坡度经照片比对、道路接坡及场地局部整平，建筑和植被来自不同年份。校园外仅示意环境关系。请勿据此定位施工、确认产权、判断开放范围或规划实际通行。
+
+镜湖书岸、青春广场
+图书馆简介照片 https://lib.cumt.edu.cn/bggk/tsgjj.htm
+招生办校园影片约 00:18 https://zs.cumt.edu.cn/f/newsCenter/movie/e1ffc913dc0a49728f94a02e0fb00ab0
+校医院照片 https://xyy.cumt.edu.cn/a8/a3/c18732a698531/page.htm
+校团委照片 https://youth.cumt.edu.cn/info/1010/4847.htm
+乐队的人脸与手形以 MakeHuman Community 的 CC0 核心网格 hm08 及手部骨骼权重为基础，裁出局部后重新塑形、摆姿。原数据作者 Data Collection AB、Joel Palmius、Jonas Hauquier。衣物、发型、乐器与肢体依照校园照片重新构建。人物五官、背部、手势细节与琴弦数量为推估。
+https://static.makehumancommunity.org/about/license.html
+https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data
+https://creativecommons.org/publicdomain/zero/1.0/
+
+一　公开地图和衍生数据
+
+© OpenStreetMap contributors, ODbL 1.0
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+徐州南湖校区边界参考 https://www.openstreetmap.org/way/273639857
+随附的「地理数据.zip」中包含本作品所用的衍生矢量数据库、附加道路、投影和来源说明。相关 OSM 衍生数据库采用 ODbL 1.0 提供。
+X 向东，Y 向北。平面以 117.1401253°E、34.2148647°N 为原点作等距方位投影。压缩包内 .geojson 文件采用上述局部米坐标。请用 nanhu.gpkg 查看带完整坐标系定义的主图层。UE 工程转为 X 向东、Y 向南、Z 向上，长度单位为厘米。
+
+二　地形与土地覆盖
+
+Mapzen Terrain Tiles / Tilezen
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+© ESA WorldCover project 2021 · CC BY 4.0
+Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+https://doi.org/10.5281/zenodo.7254221
+https://creativecommons.org/licenses/by/4.0/
+局部摘取、投影和重采样，结合主路、绿地、坡度和实景位置估计校外街区与植被。不等同于当年影像或逐栋测量。
+
+Contains modified Copernicus Sentinel data (2026).
+https://registry.opendata.aws/sentinel-2-l2a-cogs/
+https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a
+2026 年 5 月 28 日、8 月 31 日、10 月 5 日、11 月 29 日四景 Sentinel-2 L2A 影像，使用红光与近红外波段计算植被指数。重投影后用于校内草地色差与林冠密度的估计。10 米分辨率无法确定单株树种和位置。各期标识详见地理数据内的 earth/source.json。
+
+Copernicus DEM GLO-30　https://doi.org/10.5270/ESA-c5d3d65
+仅用 N34 E117 格网交叉核对镜湖周边高差方向，未分发此栅格。模型中的局部高差为推定。
+© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+依法或受委托负责哥白尼计划的机构对 Copernicus WorldDEM-30 的任何使用均不承担责任。
+
+三　参考影像与建筑资料选录
+
+校方规划　https://jjc.cumt.edu.cn/info/1054/1312.htm
+招生办网站推荐校园全景　https://www.720yun.com/vr/f59jereuef8
+河道与水循环　https://xxgk.cumt.edu.cn/ef/29/c1959a519977/page.htm
+河道治理　https://www.chinacacm.org/articles/26563
+湖畔歌会　https://news.cumt.edu.cn/info/1002/72241.htm
+书岸和桥头　https://lib.cumt.edu.cn/images/banner.jpg
+三道白门架　https://p8.itc.cn/q_70/images03/20200922/bc64fa07f5fa46cd8c478f8d16359a11.jpeg
+校方航拍　https://jjc.cumt.edu.cn/info/1054/1098.htm
+映月台近景　https://xgc.cumt.edu.cn/info/1037/2217.htm
+草阶与临水台面　https://energy.cumt.edu.cn/info/1004/1409.htm
+校招办宣传片　https://zs.cumt.edu.cn/f/newsCenter/movie/318bd529e25246528612af1decf60450
+矿大探校　https://zs.cumt.edu.cn/f/newsCenter/movie/e1ffc913dc0a49728f94a02e0fb00ab0
+自然陈列馆　https://bwg.cumt.edu.cn/zlzx/zrclg.htm
+中国矿业大学校史馆　https://bwg.cumt.edu.cn/zlzx/zgkydxxsg.htm
+桥与校舍　https://jjc.cumt.edu.cn/info/1054/1096.htm
+松苑餐厅　https://jjc.cumt.edu.cn/info/1054/1097.htm
+图书馆　https://global.cumt.edu.cn/info/1141/1326.htm
+彩虹阶梯　https://lib.cumt.edu.cn/info/1008/3672.htm
+公共教学楼　https://gjzx.cumt.edu.cn/info/1057/1969.htm
+实验教学区　https://adri.seu.edu.cn/2024/1113/c56277a511224/page.htm
+海淀亭　https://news.cumt.edu.cn/info/1002/72576.htm
+同功亭与海棠　https://see.cumt.edu.cn/info/1028/1442.htm
+湖心岛　https://gs.cumt.edu.cn/images/pic_018.jpg
+思源广场　https://syq.cumt.edu.cn/info/1016/4477.htm
+计算机楼　https://cs.cumt.edu.cn/xygk/xyjj.htm
+学院介绍　https://syq.cumt.edu.cn/xygk/xyjj.htm
+以上照片仅用于比对形状、位置和色彩，交付版没有把参考照片作为场景贴图。学校名称、标志、题字及店铺标识归相应权利人所有。
+
+四　材质
+
+Poly Haven · CC0
+https://polyhaven.com/license
+https://polyhaven.com/a/cloud_layers
+https://polyhaven.com/a/clean_asphalt
+https://polyhaven.com/a/concrete_wall_001
+https://polyhaven.com/a/leafy_grass
+本项目在分发时使用的贴图可能经过缩放、法线方向转换、通道组合和色彩处理。部分材质由几何和程序纹理直接生成。
+
+校外景观　随附 outer-data.zip 包含外围道路、街区、分类栅格及来源说明。矢量衍生数据库依 ODbL 1.0 提供。
+© OpenStreetMap contributors　https://www.openstreetmap.org/copyright
+© ESA WorldCover project 2021 · CC BY 4.0
+Mapzen Terrain Tiles · Tilezen · USGS · NOAA，具体来源及加工记录见数据包。
+
+物理材质与纹理
+Poly Haven · CC0　https://polyhaven.com/license
+素材经裁切、降采样与通道加工，制成场景的基础色、法线、AO、粗糙度和金属度贴图。
+
+lawn　https://polyhaven.com/a/leafy_grass
+leafy_grass_diff_2k.jpg　SHA256 8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113
+leafy_grass_nor_gl_2k.jpg　SHA256 df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45
+leafy_grass_arm_2k.jpg　SHA256 70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e
+
+road　https://polyhaven.com/a/clean_asphalt
+clean_asphalt_diff_2k.jpg　SHA256 9d58f263b695c268e391aa39ea2f6b30ab9f36d279715cc78593a4d43368039c
+clean_asphalt_nor_gl_2k.jpg　SHA256 ee6e217a75851a73ab0ce54501e787b63707e0cf8dfd7293989adf7d3e325162
+clean_asphalt_arm_2k.jpg　SHA256 88e7f69b2b749559841c46c5f7732c1dc59f15acca7bb8f27c6a8b3a6f22cfac
+
+cement　https://polyhaven.com/a/concrete_wall_001
+concrete_wall_001_diff_1k.jpg　SHA256 c3c936da86d57997d9fc4022371c3798c8d438aeecb8f41546104da6d3947c02
+concrete_wall_001_nor_gl_1k.jpg　SHA256 6f10711d123c8dff26375555196eae9e16d874c137acdacd44d1ba90168b6d46
+concrete_wall_001_arm_1k.jpg　SHA256 7d0b31ee71fa9008478c1f14afba577717df7eec02db4b86053f90f51b6b650c
+
+granite　https://polyhaven.com/a/granite_tile_03
+granite_tile_03_diff_2k.jpg　SHA256 afb8a91d3f8d9a091698285025b50dfa46e4dd27c4f55645ed458dbf68ac302c
+granite_tile_03_nor_gl_2k.jpg　SHA256 dcc19d681cbf97a1cd4c16eeef0e6a82198d89183860abadb94049ade1216c94
+granite_tile_03_arm_2k.jpg　SHA256 ccea1c0304ec2fae9510c4d07f9a5b1d9521e31ec217a152533ef9de4e6c6e38
+
+terracotta　https://polyhaven.com/a/brick_wall_006
+brick_wall_006_diff_1k.jpg　SHA256 4af90c68ddaee080daaa41f3c3d974d47d7549fdf33014d756dd0d6d75622819
+brick_wall_006_nor_gl_1k.jpg　SHA256 de73dbb74d1f686ea79f0d6d150af2aa73b95937cc019b9f37a2db60c4b8e074
+brick_wall_006_arm_1k.jpg　SHA256 322cba4e6b03e39fa2a57335deddfbda6d819f8b29b108b9000790ded99b0d95
+
+porcelain　https://polyhaven.com/a/granite_tile_04
+granite_tile_04_diff_1k.jpg　SHA256 b9398f9d9a2b0aa66cb869bbcff4582a686f90aaefb1b03dea872db15369de61
+granite_tile_04_nor_gl_1k.jpg　SHA256 985ee06cbf14c8cfdcead64761bc8eaeebe489a5b5572f846d4d5de60407a075
+granite_tile_04_arm_1k.jpg　SHA256 ca6e89cd74746435614a361b97a167a037873bb92e980176ba97e1d9e9ab26ad
+
+pavers　https://polyhaven.com/a/granite_tile_03
+granite_tile_03_diff_2k.jpg　SHA256 afb8a91d3f8d9a091698285025b50dfa46e4dd27c4f55645ed458dbf68ac302c
+granite_tile_03_nor_gl_2k.jpg　SHA256 dcc19d681cbf97a1cd4c16eeef0e6a82198d89183860abadb94049ade1216c94
+granite_tile_03_arm_2k.jpg　SHA256 ccea1c0304ec2fae9510c4d07f9a5b1d9521e31ec217a152533ef9de4e6c6e38
+
+veneer　https://polyhaven.com/a/white_oak_veneer
+white_oak_veneer_diff_2k.jpg　SHA256 00e09e2f901fb76c6d206e7a0197f257f8a9d5f662d3cd863c2258c9b287131e
+white_oak_veneer_nor_gl_2k.jpg　SHA256 262b2c0b9020e34abbba2f3d02a5d7184d5ef008f12499c5350187125929b053
+white_oak_veneer_arm_2k.jpg　SHA256 0e7aea721c42577178bc8dee11270886175430f37dbff01218562cb5d10d70ae
+
+seam　程序生成
+
+lime　https://polyhaven.com/a/white_plaster_02
+white_plaster_02_diff_1k.jpg　SHA256 a1ebbe091bd1ae93d2abd5de8d69f9003a8d0ee6532bcf9a87c2492c97051f23
+white_plaster_02_nor_gl_1k.jpg　SHA256 eb572ca3630d5bfde72e2601b1f02412da23ca005cd19384dced8690be4cb783
+white_plaster_02_arm_1k.jpg　SHA256 2bb1115821715dfd8bbd1c5a294a5bb43b97d5c46b1aa8aa8f744bcaf5eeeb10
+
+carpet　程序生成
+
+rubber　https://polyhaven.com/a/asphalt_03
+asphalt_03_diff_1k.jpg　SHA256 95ad02e2631c41cf9fdd6a37596cf75adb4fb8a8b6880567cc78ed1c41dc5681
+asphalt_03_nor_gl_1k.jpg　SHA256 978de8349ce2e9989325099a6fd1f5ea6b2826528e1264606a5c51296b1e2888
+asphalt_03_arm_1k.jpg　SHA256 36e898a43fd828e71f5bc08fa0f86dc2c7338194c87eb6a2b30d7216318b9f31
+
+fabric　程序生成
+
+solar　程序生成
+
+plane　https://polyhaven.com/a/bark_platanus
+bark_platanus_diff_1k.jpg　SHA256 4e302eeb6a66d50880484a08bd2c6e43974eb1636397d94d9c8bc54d508c2c1b
+bark_platanus_nor_gl_1k.jpg　SHA256 af36a887dc9cac3ea70902bc6e26b1d3f2608f39f96880f6e7766d93fefe43f5
+bark_platanus_arm_1k.jpg　SHA256 d6ad1c4a3b3eff5afceb9b9efce8a87aec8a99609c7acf6135f39f8c633cdf93
+
+willow　https://polyhaven.com/a/bark_willow
+bark_willow_diff_1k.jpg　SHA256 c7de3072c2320934a3d9f5bc6c9cb58819952c0b3bd04f4e71b24cf89dbb6ad6
+bark_willow_nor_gl_1k.jpg　SHA256 9d5a771315a85c2d890526af9826843e7967ed3330da49bef7e86c3e5a6c0b6a
+bark_willow_arm_1k.jpg　SHA256 e95d9655dbb91b9be744718bb79e3ff1ad5c00dd4eed8de69bd6c381e8d8b0e9
+
+laurel　https://polyhaven.com/a/japanese_camphor_bark
+japanese_camphor_bark_diff_1k.jpg　SHA256 100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc
+japanese_camphor_bark_nor_gl_1k.jpg　SHA256 633567973b9d79ce54c33c50632771f80eb794904f367b584f7b21c1ad8a34d5
+japanese_camphor_bark_arm_1k.jpg　SHA256 96a0d2674328842b575f1b6f416ad9cef816c03997fbd2d55c86898fba1a1773
+
+cedar　https://polyhaven.com/a/chinese_cedar_bark
+chinese_cedar_bark_diff_1k.jpg　SHA256 53e388eda1394bcb322d5c36f4fceeee23fd6888245a59bbd229d0319f4646cd
+chinese_cedar_bark_nor_gl_1k.jpg　SHA256 38cac49c9d03b6eed86464a02ae36e0d42f526b8ff585814de0251a298d27d7b
+chinese_cedar_bark_arm_1k.jpg　SHA256 8289a40736cba2a7010ebdc0b2eb86d8f9ca38a01c1d2c9f496616da6feebe13
+
+floor　https://polyhaven.com/a/wood_floor
+wood_floor_diff_2k.jpg　SHA256 7c3ff1164c8dd0758ef2c048e9a266d28174120de01052ec40e6ca486177345c
+wood_floor_nor_gl_2k.jpg　SHA256 eff2e4db46bab930dc05997faf5085157eec4fd652cdfc6cd01fa11edd56ef10
+wood_floor_arm_2k.jpg　SHA256 dc024a5c535c2c513d91d9d0e541f9c4d249b9a4110f3819d60c29631bc98145
+
+planks　https://polyhaven.com/a/oak_wood_planks
+oak_wood_planks_diff_1k.jpg　SHA256 f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634
+oak_wood_planks_nor_gl_1k.jpg　SHA256 b4272cb2818f8f33f2620a2dc093c962f34920e9d485a4e132eb6d69de1ba950
+oak_wood_planks_arm_1k.jpg　SHA256 7786fe98ea2824ca90072fca069996429c56469acd96a80166d3780a13be70ce
+
+metal　程序生成
+
+soil　https://polyhaven.com/a/gravel_ground_01
+gravel_ground_01_diff_1k.jpg　SHA256 c3a12b0e3a9399913158dd5cfa1d67ede066970acd1f99e5b89969ac13f89089
+gravel_ground_01_nor_gl_1k.jpg　SHA256 3a832b27276d1457031b164147434558bd245469dc27fd1ff6ae075bde0b12b2
+gravel_ground_01_arm_1k.jpg　SHA256 cf78bb8dd9c0079874ebceba2cbb58fc3eccf03d84204b3fccdcf0549b808e03
+
+single　https://polyhaven.com/a/granite_tile_03
+granite_tile_03_diff_2k.jpg　SHA256 afb8a91d3f8d9a091698285025b50dfa46e4dd27c4f55645ed458dbf68ac302c
+granite_tile_03_nor_gl_2k.jpg　SHA256 dcc19d681cbf97a1cd4c16eeef0e6a82198d89183860abadb94049ade1216c94
+granite_tile_03_arm_2k.jpg　SHA256 ccea1c0304ec2fae9510c4d07f9a5b1d9521e31ec217a152533ef9de4e6c6e38
+
+walk　https://polyhaven.com/a/brushed_concrete_03
+brushed_concrete_03_diff_1k.jpg　SHA256 1b76a9867b410e295e5df09fe2b667a9280ac1145bf4b66e96015594421fc6a0
+brushed_concrete_03_nor_gl_1k.jpg　SHA256 f937e4832f18737b73f98c601344796765669038b00a0f6d5d4f567fd4aeb661
+brushed_concrete_03_arm_1k.jpg　SHA256 04dfd236edcb0ad18f52ca6b604da835b83f29596c4012ae358bea0853292a88
+
+tar　https://polyhaven.com/a/asphalt_03
+asphalt_03_diff_1k.jpg　SHA256 95ad02e2631c41cf9fdd6a37596cf75adb4fb8a8b6880567cc78ed1c41dc5681
+asphalt_03_nor_gl_1k.jpg　SHA256 978de8349ce2e9989325099a6fd1f5ea6b2826528e1264606a5c51296b1e2888
+asphalt_03_arm_1k.jpg　SHA256 36e898a43fd828e71f5bc08fa0f86dc2c7338194c87eb6a2b30d7216318b9f31
+
+主要建模依据与推定范围见网页版首页的资料来源。
+
+环境声由 OpenAI Sound 合成。风声、水声、室内底噪和傍晚环境声分层处理，随场景混合，未经校园现场采录。
+
+五　网页运行库
+
+Three.js r180 · MIT
+https://threejs.org/
+完整许可见 assets/THREE-LICENSE.txt。
+
+六　重点场景与校方公开资料
+
+松苑一层与 U1818
+入口、东廊和西南角音乐餐厅按不同年份的照片与视频搭建。折角灯与圆灯的切换只比较灯饰。餐品、菜单、翻牌图案和部分档口顺序为展示设计，未做整层逐年复原。
+校方餐厅指南第 10 页　https://hr.cumt.edu.cn/__local/3/37/B5/45FFAE69943DD21513C94B0FB94_D436ED27_1D1BF2.pdf#page=10
+招办影片 01:38　https://zs.cumt.edu.cn/f/newsCenter/movie/6ebb78ed33d4418b979031ceb0e458dd
+总务部暑期改造照片　https://zwb.cumt.edu.cn/info/1029/8894.htm
+开业时的餐厅照片　https://www.sohu.com/a/488420677_121119043
+
+梅苑餐厅外观
+对照南广场和樱花大道的全景、餐厅近照，调整弧厅、砖墙、檐口、深色窗带和门脸。台阶级数、窗格与门位角度由照片推算。南广场的青绿带按行道树和灯杆位置向车道收约 2.6 米，宽度取 2.02 米。
+招办推荐校园全景　https://www.720yun.com/vr/f59jereuef8
+校方餐厅指南第 10 页　https://hr.cumt.edu.cn/__local/3/37/B5/45FFAE69943DD21513C94B0FB94_D436ED27_1D1BF2.pdf#page=10
+梅苑与博学区新路面　https://jjc.cumt.edu.cn/info/1050/3972.htm
+基建处修缮记录　https://jjc.cumt.edu.cn/info/1050/3665.htm
+
+镜湖与映月台
+先用俯视影像定位校道、半圆草阶与水岸，再从侧面照片和视频辨认坡顶、横向步带和低处圆台。路线标高采用同一局部基准，高差读数取自模型。现场水位、季节和镜头透视都会影响判断。
+俯视航拍　https://jjc.cumt.edu.cn/info/1054/1098.htm
+草阶和圆台　https://energy.cumt.edu.cn/info/1004/1409.htm
+映月台近景　https://xgc.cumt.edu.cn/info/1037/2217.htm
+招办探校影片　https://zs.cumt.edu.cn/f/newsCenter/movie/e1ffc913dc0a49728f94a02e0fb00ab0
+
+博学一号楼
+A 区前后门、阶梯座位、投影幕、吊屏和讲台按课堂实拍搭建。教室进深、排距及相邻房间位置由外墙和走廊尺寸估算。公教区新铺沥青的边界由航拍推定。默认课件为自制示意图。
+A201 课堂　https://cace.cumt.edu.cn/info/1122/30951.htm
+A202 设备　https://sport.cumt.edu.cn/5a/e4/c10304a678628/page.htm
+A203 教室　https://cesi.cumt.edu.cn/info/1445/11271.htm
+
+校史馆 · 一楼进二楼出
+参照校史馆平面与线上全景的入口、序厅、四段校史展览、尾厅和机床廊，沿东翼石阶接入二楼。建筑内仅还原沿途可见部分。两跑楼梯的宽度、级数与展品位置按影像估计，展板和灯箱为重新绘制的示意。路线由模型设计，不代表现场开放安排。
+校史馆与一层平面　https://bwg.cumt.edu.cn/zlzx/zgkydxxsg.htm
+线上博物馆　http://meitan.bluenion.com/CoalMuseum.html
+学院参观记录　https://scet.cumt.edu.cn/5f/88/c10945a679816/page.htm
+展厅改造　https://bwg.cumt.edu.cn/info/1054/1218.htm
+
+光明使者
+对照广场全景和正侧照片塑造人物。从眉眼到肩颈、双臂和手指连成一体，书卷、双折衣带、炬柄和红焰单独建模。侧身深度、背面、石材及尺寸按影像估计，夜间投光为模拟效果。
+招办推荐校园全景　https://www.720yun.com/vr/f59jereuef8
+校方介绍　https://dwwzb.cumt.edu.cn/19/cc/c4561a399820/page.htm
+北广场照片　https://news.cumt.edu.cn/info/1003/69971.htm
+正面远景　https://www.sohu.com/a/277448144_682841
+手持火炬侧面　https://www.sohu.com/a/190259928_716551
+
+中国煤炭科技博物馆
+自然陈列馆的展区关系参考公开平面和展厅照片。骨架、矿物、煤层和化石采用示意模型，标本的大小与排列可能与实际陈展不同。
+自然陈列馆　https://bwg.cumt.edu.cn/zlzx/zrclg.htm
+展厅资料　https://bwg.cumt.edu.cn/info/1090/2771.htm
+
+镜湖大讲堂
+校方改造简报记载 258 个蓝色观众席。三组座椅的分排、18 把嘉宾椅及门廊尺寸据活动照片估排。投屏和桌面文件为自制示意，模型不用于核定会场容量。
+258 席改造简报 · 第 3 页　https://jjc.cumt.edu.cn/__local/1/F2/46/7C388A84FC2C40B62357997C575_EB2F0D94_58FA6.pdf#page=3
+台口反拍　https://cese.cumt.edu.cn/info/1003/7462.htm
+面向舞台　https://news.cumt.edu.cn/info/1002/73615.htm
+会场实拍　https://see.cumt.edu.cn/info/1028/4373.htm
+讲堂活动　https://youth.cumt.edu.cn/info/1010/5031.htm
+
+南湖体育馆
+A 馆看台分区、灯架、篮架和记录台参考比赛照片，过道、席位和场边器材摆放取近似值。计分屏采用示例数字。
+大学生篮球联赛现场　https://news.cumt.edu.cn/info/1002/72240.htm
+主场看台　https://news.cumt.edu.cn/info/1002/73431.htm
+
+书岸的植物字
+临湖宽阶两侧各有一处黄杨字。短坡为 1909，长坡为百年矿大。馆方老照片能读全四字，较近的探校影片中有树冠遮挡。笔画宽度、颜色和修剪高度依影像估算。
+图书馆全景　https://lib.cumt.edu.cn/bggk/tsgjj.htm
+探校影片约 00:18　https://zs.cumt.edu.cn/f/newsCenter/movie/e1ffc913dc0a49728f94a02e0fb00ab0
+
+青春广场乐队
+弧形石阶的平台上有五名乐手。用校园全景定站位，活动照片比对动作和乐器。人物与背面细节为重塑，手和脸取自 MakeHuman 公开的 CC0 核心网格，经过局部变形。
+招办推荐校园全景　https://www.720yun.com/vr/f59jereuef8
+校医院正面照片　https://xyy.cumt.edu.cn/a8/a3/c18732a698531/page.htm
+校团委鼓组照片　https://youth.cumt.edu.cn/info/1010/4847.htm
+网格出处　https://static.makehumancommunity.org/about/license.html
+
+图书馆与生活区
+服务台、吊牌和书架依据馆方影像。书籍与楼层布置为展示示意。物流园资料对桃苑四号楼南北侧的表述有差异，保留既有落位。停车密度、货件和消防设施位置为估计。
+图书馆服务空间　https://lib.cumt.edu.cn/info/1008/3675.htm
+物流园设施　https://bwc.cumt.edu.cn/info/1008/4302.htm
+
+季节与校园外围
+常季和深秋分别采用 9 月 24 日及 11 月 10 日的太阳轨迹。天空、云层、深秋叶色、灯光和水色为艺术推算。外围街区与山体按公开数据简化，远处高程和楼高保留估计。
+时角算法　https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF
+材质许可　https://polyhaven.com/license
+校外数据来源　https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+全校布局与尺度
+建筑、道路和水面使用局部米制坐标。底图与校方航拍决定大体平面关系。室外高差和建筑尺寸未经过现场测量，校外山体与街区为背景。打开来源链接需要联网。
+校园规划　https://jjc.cumt.edu.cn/info/1054/1312.htm
+博士公寓一期　https://jjc.cumt.edu.cn/info/1050/3970.htm
+招办推荐校园全景　https://www.720yun.com/vr/f59jereuef8
+开放地图　https://www.openstreetmap.org/way/273639857
+地表覆盖　https://doi.org/10.5281/zenodo.7254221
+
+七　离线展示
+
+本目录短片与图集来自网页版实机画面。平面图按虚拟场景正投影绘制，坐标及尺寸仅供模型内参考。
