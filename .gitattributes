@@ -5,3 +5,4 @@ src/data_*.js linguist-generated=true
 src/yardFibres.js linguist-generated=true
 src/yardShapes.js linguist-generated=true
 campus/vendor/** linguist-vendored=true
+src/landmarkData.js linguist-generated=true

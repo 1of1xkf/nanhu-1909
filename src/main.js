@@ -1,4 +1,5 @@
 import {loadWorld,pause} from '../campus/data.js'
+import {finishLandmarks,finishSiteLights} from './landmarks.js'
 import {loadPeople} from './people.js'
 import {warmHero} from './hero.js'
 import {FramePacing} from './framePacing.js'
@@ -56,11 +57,12 @@ export class Game{
   e.warmGarden=this.manual||!!(this.saved&&hypot(this.saved.x-48,this.saved.y+461)<395)
   progress(.02,'准备树影和湖面')
   const [data,people,,scene]=await Promise.all([loadWorld(progress,e.lite),Promise.all([loadPeople(),loadHero({},this.options)]).then(([people,hero])=>Object.assign(people,hero)),e.prime(true),landscape().catch(err=>{this.audioProblem=String(err);return {map:null}})])
+  await finishLandmarks(data,e.lite)
   this.data=data
   progress(.88,'整理校园道路与人流');await pause()
   const s=this.s=new CampusGame(data,this.options,Life)
   s.weather=this.options.weather
-  e.connect(data);e.addActors(people)
+  e.connect(data);finishSiteLights(data);e.addActors(people)
   if(!qa||!parameters.has('keepBuffers'))e.streaming=new AssetResidency(e,data,people)
   s.mask=scene.map
   this.weather=new Weather(e,scene.map)

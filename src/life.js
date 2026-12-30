@@ -41,7 +41,7 @@ export function schedule(hour){
   cross:.15+.48*sunrise+.29*sessions
  }
 }
-function lane(data){
+function lane(data,rise){
  const [type,loop,density,raw]=data
  const n=raw.length/3
  let d=0,x=0,y=0,z=0
@@ -51,7 +51,7 @@ function lane(data){
   let u=raw[3*i],v=raw[3*i+1]
   x+=u;y+=v;z+=raw[3*i+2]
   if(i)d+=hypot(u,v)*.001
-  a[4*i]=x*.001;a[4*i+1]=y*.001;a[4*i+2]=z*.001;a[4*i+3]=d
+  a[4*i]=x*.001;a[4*i+1]=y*.001;a[4*i+2]=z*.001+(rise?.(x*.001,y*.001)||0);a[4*i+3]=d
   bins.add(zoneKey(x*.001,y*.001))
  }
  return {type,loop,density,a,d,bins,n,agents:[],id:0}
@@ -113,8 +113,15 @@ export class Life{
   this.zones=new Map();this.all=[];this.paths=[]
   this.scan=0;this.near=[];this.neighbors=new Map();this.last={x:nullX,y:nullX}
   this.stay=0;this.phase=0;this.hour=0;this.alertAt=null
-  for(let item of strips)this.flow(lane(item))
+  const {siteRise,siteRoutes}=g.nav.data
+  for(let i=0;i<strips.length;i++){
+   let item=strips[i]
+   const v=siteRoutes?.substitute?.[i],a=item[3]
+   if(v&&v[0]===a.length&&v[1]===a[0]&&v[2]===a[1])item=[item[0],item[1],item[2],v[3]]
+   this.flow(lane(item,siteRise))
+  }
   this.rest();this.gatherings();this.campus()
+  for(const item of siteRoutes?.extra||[])this.flow(lane(item,siteRise))
  }
  bind(a){a.id=this.all.length;this.all.push(a);return a}
  include(key,entity){

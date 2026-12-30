@@ -21,9 +21,15 @@ function passenger(sys,a,v,z,lod){
  const b=sys.person(a,root,lod)
  if(v.type==='ebike'&&lod===0)cap(sys,b)
 }
+import {entryBarriers} from './eastGate.js'
+import {daisyBatches} from './meadow.js'
+import {clockDials} from './tower.js'
 export class Cast{
  constructor(view){
   this.view=view;this.sys=view.actors
+  this.entry=entryBarriers(view.directory)
+  this.daisies=daisyBatches(view)
+  this.clock=clockDials(view)
   this.count=0;this.fleet=0
  }
  configure(c){
@@ -80,6 +86,9 @@ export class Cast{
  }
  draw(s,c,menu=false){
   const sys=this.sys
+  this.entry?.(s,c,menu)
+  this.daisies?.(c)
+  this.clock?.(s.hour)
   this.configure(c);sys.state=s;sys.begin(s.traffic.near,this,s.vehicle)
   this.rear=this.view.rear?.prepare(s,menu)
   const p=s.character

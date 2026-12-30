@@ -28,14 +28,16 @@ def collect(source):
   p=R/a
   if not p.is_file() or not p.resolve().is_relative_to(R):raise ValueError(a)
  return items
-def create(source=False,extract=False):
- out.mkdir(exist_ok=True,parents=True)
- stageRoot.mkdir(exist_ok=True,parents=True)
+def create(source=False,extract=False,landmarks=False):
+ destination=(R/'交付/校园实景优化') if landmarks else out
+ staging=(R/'work/landmarks-1909/pack') if landmarks else stageRoot
+ destination.mkdir(exist_ok=True,parents=True)
+ staging.mkdir(exist_ok=True,parents=True)
  kind='游戏源码' if source else '免安装版'
- title='南湖1909_写实主角版'
+ title='南湖1909_实景精修版' if landmarks else '南湖1909_写实主角版'
  folder=title+'_'+kind if source else title
  items=collect(source)
- final=out/(title+'_'+kind+'.zip')
+ final=destination/(title+'_'+kind+'.zip')
  tmp=final.with_suffix('.tmp')
  verified={name:digest(R/name) for name in items}
  manifest='\n'.join(h+'  '+a for a,h in verified.items())+'\n'
@@ -46,7 +48,7 @@ def create(source=False,extract=False):
   z.writestr(folder+'/SHA256SUMS.txt',manifest.encode('utf8'))
  # Reading the entire stream invokes the ZIP CRC check and also compares to
  # the files on disk at the instant the package was made.
- stage=Path(tempfile.mkdtemp(dir=stageRoot,prefix=kind+'-'+verified['assets/nanhu.js'][:10]+'-')) if extract else None
+ stage=Path(tempfile.mkdtemp(dir=staging,prefix=kind+'-'+verified['assets/nanhu.js'][:10]+'-')) if extract else None
  with zipfile.ZipFile(tmp,'r') as z:
   assert len(z.namelist())==len(items)+1
   assert z.read(folder+'/SHA256SUMS.txt')==manifest.encode('utf8')
@@ -63,11 +65,12 @@ def create(source=False,extract=False):
  os.replace(tmp,final)
  result=dict(filename=final.name,sha256=digest(final),fileCount=len(items)+1,archiveBytes=final.stat().st_size,crc=True,sourcesMatch=True,build=verified['assets/nanhu.js'],expandedBytes=sum((R/f).stat().st_size for f in items)+len(manifest.encode('utf8')))
  if extract:result['staged']=(stage/folder).relative_to(R).as_posix()
- (stageRoot/('archive-source.json' if source else 'archive-game.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
+ (staging/('archive-source.json' if source else 'archive-game.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
  print(result,flush=True)
 if __name__=='__main__':
  a=argparse.ArgumentParser(description=__doc__)
  a.add_argument('--source',action='store_true')
- a.add_argument('--extract',action='store_true',help='Extract into a new work/hero1909/pack folder to inspect this build once.')
+ a.add_argument('--landmarks',action='store_true',help='Write the site update in 交付/校园实景优化 and leave earlier releases untouched.')
+ a.add_argument('--extract',action='store_true',help='Extract into a new staging folder under work to verify a clean launch.')
  arg=a.parse_args()
- create(arg.source,arg.extract)
+ create(arg.source,arg.extract,arg.landmarks)

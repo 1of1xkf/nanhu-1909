@@ -1,8 +1,10 @@
 # 南湖 1909 · NANHU 1909
 
-**[在线游玩](https://1of1xkf.github.io/nanhu-1909/)**　·　[下载游戏源码包](https://github.com/1of1xkf/nanhu-1909/releases/download/source-v59/Nanhu-1909-Game-Source.zip)　·　[校园与角色工程](https://github.com/1of1xkf/nanhu-1909/releases/tag/source-v59)　·　[操作说明](操作说明.md)　·　[素材与署名](素材与署名.md)
+**[在线游玩](https://cumt-university-1909.yummy-fern-1791.chatgpt.site/)**　·　[GitHub Pages](https://1of1xkf.github.io/nanhu-1909/)　·　[下载游戏源码包](https://github.com/1of1xkf/nanhu-1909/releases/download/map-v59.1/Nanhu-1909-Game-Source.zip)　·　[校园与角色工程](https://github.com/1of1xkf/nanhu-1909/releases/tag/source-v59)　·　[操作说明](操作说明.md)　·　[素材与署名](素材与署名.md)
 
 这是中国矿业大学南湖校区第三人称开放世界游戏的源码分支。包含游戏逻辑、Three.js 渲染、着色器、离线场景、人物原模与贴图、动作、音效、测试和网页构建工具。校园模型采用 V59，游戏包含写实主角、鹿园动物、镜湖天鹅和调整后的环境风声。
+
+本次更新在 V59 校园上精修了东门校徽、校名与通道，不显山地形、小径及同功亭周边，以及图书馆南侧的下广场与钟楼。按 **N** 打开出发点列表，末尾可直接选择这四处。已保存的位置和设置保留在原浏览器、原网址下。
 
 ![从镜湖望向图书馆](assets/cover.jpg)
 
@@ -43,6 +45,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 | 人物、动作和视角 | [src](src) 下的 person、rig、motion、camera 和 hero 系列 |
 | 交通、骑行、行人 | [transport.js](src/transport.js)、[cycles.js](src/cycles.js)、[life.js](src/life.js) |
 | 镜湖、鹿园、天气 | [swans.js](src/swans.js)、[yard.js](src/yard.js)、[weather.js](src/weather.js) |
+| 东门、不显山与图书馆 | [场景修改及烘焙说明](tools/landmarks/README.md)、[引入地图数据](src/landmarks.js)、[路线检查](tests/landmarks.js) |
 | 校园渲染与地图 | [campus](campus)、[assets](assets)、[地图同步](tools/update_campus.py) |
 | 人物原模和贴图 | [models/human](models/human)、[models/hero](models/hero)、[角色制作说明](写实主角开发说明.md) |
 | 动捕和拟音 | [BVH 数据](work/motion)、[原始 WAV](work/sound)、[步态采样](tools/gait.py)、[音效处理](tools/foley.py) |
@@ -60,7 +63,9 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 | [校园 Blender 场景](https://github.com/1of1xkf/nanhu-1909/releases/download/source-v59/Nanhu-Campus-V59.blend) | 388 MB | Blender 4.5 工程，内嵌贴图，可编辑建筑、环境和机位 |
 | [主角与服装 Blender 工程](https://github.com/1of1xkf/nanhu-1909/releases/download/source-v59/Nanhu-Characters.blend) | 66 MB | Blender 5.2 工程，含男女主角、服装、两套骨架和 12 组动作 |
 
-**校园同步**　解压建模源码，先读其中的 `release/工程说明.md`。网页版和 Blender 由同一套参数与几何数据分别生成。只改 .blend 不会自动更新游戏。更换校园基线的步骤见 [开发说明](开发说明.md)。
+**校园同步**　本次实景精修的数据和生成工具包含在游戏源码中。上表的 V59 原始工程保持原版，单独打开校园 Blender 文件看不到游戏运行时新增的地形与构件。
+
+解压建模源码，先读其中的 `release/工程说明.md`。网页版和 Blender 由同一套参数与几何数据分别生成。只改 .blend 不会自动更新游戏。更换校园基线的步骤见 [开发说明](开发说明.md)。
 
 **版本核对**　[MODELS.json](MODELS.json) 记录公开下载版的校验值。原工程的 `campus.current.json` 保留当时导入的归档指纹。公开版保留游戏所用的完整建模源和素材，移除了独立的校园导览短片，调整了可选 QGIS 脚本的路径。可用环境变量 `NANHU_QGIS` 指向本地 QGIS 环境。两份 Blender 文件中的本机路径已改为相对路径。重新生成地理数据 ZIP 时，归档时间会影响 ZIP 的校验值。
 

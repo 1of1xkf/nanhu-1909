@@ -7,6 +7,15 @@ const shell=__SHELL__.map(f=>new URL(f,ROOT).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(name)
  await c.addAll(shell.map(f=>new Request(f,{cache:'no-cache',credentials:'same-origin'})))
+ // Don't switch a returning player to a stale entry page during CDN rollout.
+ const page=await c.match(ROOT)
+ const entry=shell.find(url=>url.endsWith('.js'))
+ if(!page||!entry||!(await page.text()).includes(entry.slice(ROOT.length))){
+  await caches.delete(name)
+  throw Error('Waiting for the new game page')
+ }
+ // Let the next reload use the new map without interrupting an active walk.
+ await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==name)await caches.delete(k)

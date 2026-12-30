@@ -39,7 +39,11 @@ export const spots=[
  {name:'校史馆',sub:'从一楼序厅进馆',view:264,pitch:-.032,hour:10.38},
  {name:'光明使者',sub:'北广场 · 石雕与火炬',view:104,yaw:-2.802,pitch:.061,hour:15.15},
  {name:'百年矿大',sub:'镜湖上空 · 自由摄影',view:200,air:263,hour:16.12},
- {name:'镜湖天鹅',sub:'国旗广场 · 临水台阶',view:199,yaw:-.63,pitch:-.135,hour:16.47}
+ {name:'镜湖天鹅',sub:'国旗广场 · 临水台阶',view:199,yaw:-.63,pitch:-.135,hour:16.47},
+ {name:'不显山',sub:'题名石 · 林下小径',x:-206.76,y:-370.09,yaw:2.575,pitch:-.129,hour:14.92},
+ {name:'同功亭',sub:'不显山 · 双檐石阶',x:-187.04,y:-417.21,yaw:3.139,pitch:.055,hour:10.43},
+ {name:'图书馆南侧',sub:'下广场 · 钟楼方向',x:-195.25,y:196.415,yaw:2.263,pitch:-.097,hour:15.52},
+ {name:'东门校徽',sub:'门前仰望校名',x:358.51484,y:-172.51959,yaw:-.986,pitch:.145,hour:9.24}
 ]
 export const positions=['连帽衫','轻便短袖','慢跑装','长袖衫','格子衬衫','夹克','球衣']
 export function look(options){
