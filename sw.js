@@ -2,11 +2,20 @@
 // Keep updates atomic: an interrupted install leaves the last shell usable.
 const ROOT=self.registration.scope
 const prefix='nh1909-shell-'+new URL(ROOT).pathname+'-'
-const name=prefix+'d519ab19e3a650fb'
-const shell=["./","assets/wind.svg","assets/cover.jpg","assets/interface.css","assets/favicon.png","assets/nanhu-ab3dff26e159.js"].map(f=>new URL(f,ROOT).href)
+const name=prefix+'7ca2b875867a420a'
+const shell=["./","assets/wind.svg","assets/cover.jpg","assets/interface.css","assets/favicon.png","assets/nanhu-ae049a7b562f.js"].map(f=>new URL(f,ROOT).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(name)
  await c.addAll(shell.map(f=>new Request(f,{cache:'no-cache',credentials:'same-origin'})))
+ // Don't switch a returning player to a stale entry page during CDN rollout.
+ const page=await c.match(ROOT)
+ const entry=shell.find(url=>url.endsWith('.js'))
+ if(!page||!entry||!(await page.text()).includes(entry.slice(ROOT.length))){
+  await caches.delete(name)
+  throw Error('Waiting for the new game page')
+ }
+ // Let the next reload use the new map without interrupting an active walk.
+ await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==name)await caches.delete(k)
