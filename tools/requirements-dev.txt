@@ -1,0 +1,20 @@
+# Development only. Versions used for the Windows x64 release, Python 3.13.
+# Neither running the game nor bundling src/main.js needs any of these.
+numpy==2.4.1
+scipy==1.17.0
+Pillow==12.1.0
+playwright==1.66.1
+imageio-ffmpeg==0.8.2
+opencv-python-headless==5.1.0.95
+fast_simplification==0.2.0
+trimesh==5.2.6
+embreex==4.4.0.post1
+# Optional upstream scene rebuild and data handling
+shapely==2.2.0
+pyproj==3.8.0
+pyclipper==1.4.0
+fonttools==4.61.1
+mapbox_earcut==2.1.0
+moderngl==5.13.0
+glcontext==3.2.0
+soundfile==0.14.0

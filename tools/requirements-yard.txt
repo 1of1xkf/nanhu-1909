@@ -1,0 +1,3 @@
+# Optional for recreating the procedural deer mesh.
+-r requirements-dev.txt
+scikit-image==0.26.0

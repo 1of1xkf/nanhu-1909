@@ -1,0 +1,22 @@
+for name,args in [
+ ('start',dict(start=0)),
+ ('mount',dict(key='KeyE',t=.38)),
+ ('ride',dict(t=1)),
+ ('tree',dict(start=1,t=1.66,input={'y':1})),
+ ('helmet',dict(key='KeyV',t=1.36,input={'y':1})),
+ ('lake',dict(start=2,style={'female':True,'outfit':2},t=1.21,input={'y':1})),
+ ('wait',dict(start=3)),
+ ('enter',dict(key='KeyE',t=1.04)),
+ ('inside',dict(t=2.5)),
+ ('trip',dict(t=8.95)),
+ ('back',dict(t=2,key='KeyV')),
+ ('fly',dict(t=2,key='KeyV')),
+ ('car',dict(start=4,t=3.34,input={'y':1})),
+ ('driver',dict(key='KeyV',t=1.54,input={'y':1})),
+ ('stadium',dict(start=5)),
+ ('bridge',dict(start=6,t=2.87,input={'y':1})),
+ ('hall',dict(start=7)),
+ ('library',dict(start=8)),
+ ('cafe',dict(start=9))]:
+ print(name,ev('play',args),flush=True)
+ shot('first-'+name,66)

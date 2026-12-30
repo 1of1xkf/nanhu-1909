@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南湖 1909　·　主角升级实机复查</title>
+<style>
+:root{--dark:#12332d;--paper:#f6f5ef;--ink:#162e2c;--muted:#566966;--line:#d8ded6;--gold:#f0ca86;--light:#e3efe5;--vt:#cbe0cf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}button,a,input{font:inherit;cursor:pointer;color:inherit}a{color:#246357;text-underline-offset:5px}a:hover{color:#a05a20}img{display:block;width:100%}button{border:0;border-radius:6px;padding:.62em 1em;background:transparent;line-height:1.25;white-space:nowrap}button[aria-pressed=true]{background:var(--dark);color:white}button:hover{background:#dde7df;color:#143929}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ce893c;outline-offset:4px}
+header{background:var(--dark);color:var(--paper);padding:14px 0}.wrap{width:min(1230px,91vw);margin:auto}.flex,nav,.controls{display:flex;justify-content:space-between;align-items:center;gap:20px}.wordmark{font:600 22px/1.25 "Songti SC","SimSun",Georgia;letter-spacing:2.25px;white-space:nowrap}header a{color:#e8f2ea;text-decoration:none;font-size:14px}header a:hover{color:var(--gold)}.en{font:12px/1.5 Georgia;letter-spacing:2.6px;color:#afccbc;padding-left:10px}nav{gap:24px}section{margin-top:78px}h1,h2,h3,p,figure{margin:0}h1,h2{letter-spacing:.02em;font-weight:600;line-height:1.25}h1{font-size:clamp(32px,3.8vw,58px)}h2{font-size:clamp(26px,3vw,42px)}.cap{color:#486f60;font:13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:2.3px;margin-bottom:18px;font-weight:600}p{max-width:52em;color:var(--muted);text-wrap:pretty}.intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:5.8%;margin-top:38px;align-items:center}.intro p{margin:19px 0 25px}.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;color:#447864;margin-bottom:21px;letter-spacing:2px}.eyebrow:before{content:"";background:#487d67;width:32px;height:2px}.primary{background:var(--dark);padding:12px 20px;text-decoration:none;font-weight:500;color:white;border-radius:6px;display:inline-flex;align-items:center;gap:23px}.primary:hover{background:#25564b;color:white}.micro{font-size:13px;color:#5f726b;line-height:1.65}.cta{display:flex;flex-wrap:wrap;gap:19px;align-items:center;margin-bottom:20px}.cta a:last-child{font-size:15px}
+.compare{position:relative;--split:32%;background:#e0e6de;border-radius:12px;overflow:hidden;aspect-ratio:1440/1100;isolation:isolate}.compare img{position:absolute;inset:0;height:100%;object-fit:cover}.compare .before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.handle{position:absolute;left:var(--split);height:100%;width:2px;background:white;box-shadow:0 0 6px #0003}.handle:after{content:"↔";display:grid;place-items:center;border-radius:50%;color:#34594a;background:#f8f9f6;height:35px;width:35px;left:1px;top:54%;transform:translate(-50%,-50%);position:absolute;font:20px sans-serif}.compare input{position:absolute;inset:0;opacity:.001;width:100%;height:100%;margin:0;cursor:ew-resize}.label{position:absolute;top:13px;left:13px;font-size:13px;color:white;background:#0b1818b8;backdrop-filter:blur(8px);border-radius:5px;padding:4px 12px}.now{right:13px;left:auto;background:#163f36e3}.tabs{display:flex;gap:1px;font-size:14px;flex-wrap:wrap;margin:12px 0}.tabs button{flex:1;padding:.62em .44em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #bccbc1;border-bottom:1px solid #bccbc1;padding:25px 0;margin-top:35px}.metrics>div{padding-left:28px;border-left:1px solid var(--line)}.metrics>div:first-child{border-left:none;padding-left:0}.big{display:block;font:normal clamp(28px,3.2vw,50px)/1.2 Georgia;letter-spacing:-1.6px}.metrics em{font:15px system-ui;letter-spacing:0;margin-left:7px}.metrics p{font-size:14px;margin-top:7px}
+.head{margin-bottom:23px}.head p{margin-top:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 15px}.grid button{padding:0;text-align:left;white-space:normal}.grid img{aspect-ratio:1440/1100;object-fit:cover;border-radius:8px;background:#dee6dd}.grid span{font-size:14px;display:block;color:#3a534c;margin:10px 2px 0}.grid button:hover{background:transparent}.grid button:hover img{outline:3px solid #afc2b6}.grid button:hover span{color:#965826}#galleryTabs{max-width:785px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}.feature{border-radius:12px;background:#143b35;color:white;overflow:hidden;display:grid;grid-template-columns:.84fr 1.16fr;align-items:center}.feature .text{padding:clamp(20px,4vw,50px)}.feature a{color:#ffdfaa}.feature p{margin:17px 0;color:#d2e0db}.feature .cap{color:#b9d6ca}.feature h2{font-size:clamp(23px,2.5vw,36px)}.feature .stat{font:normal 32px Georgia;margin:22px 0 3px;color:var(--gold)}.feature .micro{color:#bed1c7}.feature img{height:100%;object-fit:cover}.feature .pair{display:flex;align-self:stretch;overflow:hidden}.pair a{width:50%;position:relative}.strip{margin:20px 0;display:flex;flex-wrap:wrap;gap:13px 24px;font-size:15px}summary{cursor:pointer;padding:11px 0;font-weight:500}details{border-top:1px solid var(--line);padding:5px 0}details p{font-size:14px;margin:4px 0 14px}.wide{overflow:auto}.wide table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}th{font-weight:550;color:#4b645d;background:#e7ede7;font-size:14px}th,td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.wide tbody tr:hover{background:#ebefe8}.wide .hot{background:#e3eee7;color:#215644;font-weight:600}.wide a{text-decoration-thickness:1px}.controls{margin:13px 0;align-items:center;flex-wrap:wrap;font-size:14px}.controls div{display:flex;gap:5px}.note{font-size:14px;margin:15px 0 24px}.two{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 45px;margin:25px 0}.two h3{font-size:17px;margin-bottom:6px}.two p{font-size:15px}.tile{border-top:1px solid #b8c8bd;padding-top:19px}footer{margin-top:55px;padding:24px 0 34px;border-top:1px solid #bccbc1}.mono{font:12px ui-monospace,monospace;word-break:break-all}.last{margin:20px 0 9px;font-size:14px}
+dialog{border:0;padding:10px;color:white;background:#152420;max-width:97vw;max-height:97vh;border-radius:9px;overflow:auto}dialog::backdrop{background:#071210dd}dialog img{object-fit:contain;height:auto;width:auto;max-height:83vh;max-width:92vw;margin:auto}dialog .flex{font-size:14px;flex-wrap:wrap;gap:7px;padding:4px 5px 8px}dialog a{color:#dfebdf}dialog button{background:#32483f}
+@media(max-width:920px){.intro{grid-template-columns:1fr;gap:12px}.intro p{margin:10px 0 15px}.intro .micro{display:none}.cta{margin-bottom:5px}.en{display:none}.grid{grid-template-columns:1fr 1fr}.metrics>div{padding-left:12px}.feature{grid-template-columns:1fr 1fr}.metrics{gap:8px}.metrics em{display:block;font-size:13px;margin:6px 0}.big{letter-spacing:-.6px}.feature .pair{min-height:210px}.feature .pair a:first-child{display:none}.feature .pair a{width:100%}.feature img{object-fit:cover}}
+@media(max-width:600px){.wrap{width:92vw}.wordmark{font-size:19px}nav{gap:13px}nav a{font-size:13px}nav a:first-child{display:none}.cta{gap:13px}.primary{font-size:14px;padding:10px 13px}.eyebrow{margin-bottom:10px}.intro{margin-top:22px}.intro p,.head p{font-size:14px}.tabs{font-size:13px}.metrics{padding:16px 0;margin-top:8px;gap:6px}.metrics p{font-size:12px}.metrics>div{padding:0 3px 0 7px}.metrics .big{font-size:23px}.metrics em{font-size:12px}.head{margin-bottom:16px}.cap{font-size:12px;margin-bottom:10px}.grid{gap:14px 8px}.grid span{font-size:12px}.feature,.two{grid-template-columns:1fr}.feature .pair{height:auto;min-height:0}.feature .pair a{width:50%}.feature .pair a:first-child{display:block}.feature img{height:auto}.strip{font-size:13px;gap:8px 14px}section{margin-top:46px}.controls{gap:6px}.controls button{padding:9px}.wide table,.wide th{font-size:13px}.wide td,.wide th{padding:10px 8px}.compare .label{font-size:12px;top:7px;left:7px}.compare .now{left:auto;right:7px}}
+.swipe{display:none}
+@media(max-width:780px){
+ .wide{scrollbar-width:thin;scrollbar-color:#829b8c #edf0eb;padding-bottom:5px;overscroll-behavior-inline:contain}
+ .wide :is(td,th):first-child{position:sticky;left:0;z-index:1;box-shadow:2px 0 0 #284b3720}
+ .wide td:first-child{background:#f7f5ef}.wide td,.wide th{padding-left:6px;padding-right:6px}
+ .swipe{display:block;color:#49695b;font-size:12px;margin-bottom:10px}
+ .metrics>div:nth-child(2) .big{font-size:clamp(16px,4.35vw,22px);line-height:1.1;white-space:nowrap}
+ #bench .controls{align-items:flex-start}#compareTabs{flex-wrap:wrap}
+ .metrics{grid-template-columns:.9fr 1.2fr .9fr}
+}
+</style></head><body>
+<header><div class="wrap flex"><div class="wordmark">南湖 1909 <span class="en">NANHU</span></div><nav><a href="#looks">造型</a><a href="#motion">动作</a><a href="#bench">性能</a><a href="#audit">验收</a></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<div><div class="eyebrow">中国矿业大学南湖校区　/　实机复查</div>
+<h1>跑道上的新面孔</h1>
+<p>从近景的眼睑、发丝，到背包的肩带和鞋跟离地的瞬间。同一座校园，两版主角在相同机位下对照。</p>
+<div class="cta"><a class="primary" href="实机动作对照.html">看新旧动作对照 <span>↗</span></a><a href="测试报告.md">完整测试记录</a></div>
+<div class="micro">拖动白线比较两版画面。人像来自游戏实机，使用固定相对机位。<br>性能测试采用正常跟随视角，实测帧间隔单独记录。</div>
+</div>
+<div><div class="compare">
+<img id="after" src="实机截图/新版/m-portrait.jpg" alt="男生新版近景"><img id="before" class="before" src="实机截图/原版/m-portrait.jpg" alt="男生原版近景">
+<div class="handle"></div><span class="label">原版</span><span class="label now">升级后</span>
+<input type="range" aria-label="左右对照" value="32" min="0" max="100"></div><div class="tabs" id="duos"></div></div></section>
+<div class="metrics">
+<div><span class="big"><span id="slow"></span><em>FPS</em></span><p>升级后男生 · 最低场景均值</p></div>
+<div><span class="big"><span id="latency"></span><em>毫秒</em></span><p>阶梯教室 · 升级前后 P95</p></div>
+<div><span class="big"><span id="memory"></span><em>MiB</em></span><p>男生 · 七处显存平均增幅</p></div>
+</div>
+<section id="looks">
+<div class="head"><div class="cap">01　/　IN GAME</div><h2>从肩带到指节</h2>
+<p>全身、手部和发型使用游戏里的观察相机。点击任一画面可查看大图，左右键切换同组截图。</p></div>
+<div id="galleryTabs" class="tabs"></div><div class="grid" id="photos"></div>
+</section>
+<section id="motion"><div class="feature">
+<div class="text"><div class="cap">02　/　MOTION</div><h2>肩胯转动，手肘收回身侧</h2>
+<div class="stat" id="elbow"></div><div class="micro">男生冲刺时肘部相对肩膀向外的距离 · P95</div>
+<p>用原速看重心，切到慢放看前掌接地、抬腿和换向。拖到同一帧，可比较骑行时的姿态。</p>
+<a href="实机动作对照.html">打开 10 组动作与人像对照　↗</a></div>
+<div class="pair"><a href="实机动作对照.html"><img src="动作帧/before/sprint/044.jpg" alt="原版冲刺"><span class="label">原版</span></a><a href="实机动作对照.html"><img src="动作帧/after/sprint/044.jpg" alt="升级后冲刺"><span class="label now">升级后</span></a></div>
+</div>
+<div class="strip" id="sheets"></div>
+<details><summary>展开脚底稳定性与摆臂数据</summary><p>相同输入下，记录同侧肩、肘的横向距离和鞋底参考点在指定支撑相位的速度。支撑相位会随速度变化，速度接近零说明该参考点更稳定，不代表所有鞋面与地面完全贴合。</p>
+<span class="swipe">向左滑动表格查看脚底速度</span><div class="wide" tabindex="0"><table><thead><tr><th>动作</th><th>原肘外展 cm</th><th>新肘外展 cm</th><th>原脚底速度 m/s</th><th>新脚底速度 m/s</th></tr></thead><tbody id="gait"></tbody></table></div>
+<p class="note">表内取 P95。<a href="实测数据/动作与骨架.json">查看完整动作指标</a></p></details>
+</section>
+<section id="bench">
+<div class="head"><div class="cap">03　/　1920 × 1080</div><h2>在人群中实测</h2>
+<p>本机 RTX 4070 Laptop GPU，Edge 硬件加速，均衡画质，默认人流。按真实键盘操作连续行进或转动镜头。点击地点名称，可打开对应路线的实际运行截图。</p></div>
+<div class="controls"><div id="compareTabs"><button data-bench="both" aria-pressed="true">男生前后</button><button data-bench="bothf">女生前后</button><button data-bench="b">男生明细</button><button data-bench="f">女生明细</button></div>
+<a href="实测数据/场景汇总.csv">下载完整 CSV　↓</a></div>
+<span class="swipe">向左滑动表格查看显存等数据</span><div class="wide" tabindex="0"><table aria-label="七种工况"><thead id="benchHead"></thead><tbody id="benchBody"></tbody></table></div>
+<p class="note" id="method"></p>
+<details><summary>连续切视角时有多流畅</summary><p id="switchResult"></p><p><a href="实测数据/连续切视角_原版.json">原版数据</a>　·　<a href="实测数据/连续切视角_升级版.json">升级版数据</a></p></details><details><summary>测量条件和指标含义</summary>
+<p>每个场景约 8 秒。原版男生和新版男生各跑两轮，合并原始帧间隔后计算平均帧率、P95 和 P99。女生两版各跑一轮。P95 表示至少约 95% 的实测帧间隔不超过的时间，越低越好。60 FPS 的单帧时间约为 16.67 毫秒，平均帧率不能保证每一帧都达标。</p>
+<p>游戏在真实提交帧时记录浏览器时间戳。提前到达而合并的输入等待时间会计入下一帧。门厅、教室和食堂转动镜头时，模拟和人流仍在运行。截图、换场、首次加载和菜单不计入游玩帧率。</p>
+<p>显存取隔离浏览器 GPU 进程的专用显存，约每 0.49 秒采样。样本峰值可能漏掉瞬时波动。全卡显存、温度、功率和帧间隔见<a href="实测数据/">原始数据</a>。</p></details>
+</section>
+<section id="audit"><div class="head"><div class="cap">04　/　CHECKS</div><h2>这次检查覆盖了什么</h2></div>
+<div class="two">
+<div class="tile"><h3>参与实测的动作</h3><p id="motionText"></p></div>
+<div class="tile"><h3>普通人物和通行</h3><p id="npcText"></p></div>
+<div class="tile"><h3>旧存档与操作</h3><p id="saveText"></p></div>
+<div class="tile"><h3>仍能看到的简化</h3><p>头发使用分层发片，手指按抓握目标混合形态，衣物依靠骨骼、褶皱和小幅惯性表现。极近特写仍可见发片边缘和接触误差。手机结果仅为触控模拟。</p></div>
+</div>
+<div class="strip"><a href="实机截图/wardrobe.jpg">换装实拍</a><a href="实机截图/photo.png">游戏内留影</a><a href="实机截图/continued.jpg">旧存档继续游玩</a><a href="测试报告.md">完整测试报告</a><a href="实测数据/包校验.json">文件校验</a><a href="实测数据/解包重建.json">源码重建</a><a href="实测数据/画质切换.json">画质切换</a></div>
+</section>
+<footer><div class="wordmark">南湖 1909</div><p class="last">本地复查页　·　画面来自 Three.js 游戏实机。原版和升级版使用相同的观察机位参数。不同的动作相位与移动速度会改变人物和背景的位置。</p><p class="mono" id="hash"></p></footer>
+</main>
+<dialog><div class="flex"><span id="caption"></span><div><a target="_blank" rel="noopener" id="original">打开原图</a>　<button id="minus" aria-label="上一张">←</button> <button id="plus" aria-label="下一张">→</button> <button id="close">关闭</button></div></div><img id="zoom" alt="实机大图"></dialog>
+<script>
+const report=__RESULTS__
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const put=(s,t)=>{$(s).textContent=t},n=(v,d=1)=>v.toFixed(d)
+const min=(arr,key)=>Math.min(...report.cases.map(c=>c[arr][key]))
+const max=(arr,key)=>Math.max(...report.cases.map(c=>c[arr][key]))
+const lecture=report.cases.find(i=>i.key==='lecture')
+const vs=(a,b)=>n(a)+' → '+n(b)
+put('#slow',n(min('b','fps')))
+put('#latency',vs(lecture.a.p95,lecture.b.p95))
+const delta=report.cases.reduce((z,c)=>z+c.b.process-c.a.process,0)/report.cases.length
+put('#memory',(delta>=0?'+':'')+n(delta))
+put('#elbow',vs(report.gait[2][2],report.gait[2][4])+' cm')
+put('#hash','SHA-256　'+report.version)
+const sel=(parent,btn)=>all(parent+' button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+function tabs(parent,items,action){
+ items.forEach(([v,t],i)=>{
+  const b=document.createElement('button');b.textContent=t
+  b.onclick=()=>{sel(parent,b);action(v,t)}
+  $(parent).append(b)
+  if(!i)b.click()
+ })
+}
+tabs('#duos',[['m-portrait','男生'],['f-portrait','女生'],['m-pack','背包'],['m-walk','步行'],['m-helmet','骑行'],['f-glasses','眼镜']],(key,title)=>{
+ for(const [label,name] of [['新版','after'],['原版','before']]){
+  const el=$('#'+name);el.src='实机截图/'+label+'/'+key+'.jpg';el.alt=title+' · '+label
+ }
+})
+$('.compare input').oninput=e=>$('.compare').style.setProperty('--split',e.target.value+'%')
+const looks=['连帽卫衣','短袖','慢跑装','长袖衫','格子衬衫','夹克','球衣']
+const groups={
+ close:[['m-front','卫衣领口与肩线'],['f-near','眼睑与发际线'],['m-pack','帆布、拉链和徽章'],['m-eyes','眼睛与眉弓'],['f-profile','侧脸与马尾'],['m-shoes','牛仔裤与鞋底']],
+ wear:looks.flatMap((t,i)=>[['m-look'+i,'男生 · '+t],['f-look'+i,'女生 · '+t]]),
+ back:looks.flatMap((t,i)=>[['m-back'+i,'男生 · '+t],['f-back'+i,'女生 · '+t]]),
+ face:['自然','圆润','清秀','英气'].flatMap((t,i)=>[['m-cut'+i,'男生 · '+t+' / 发型 '+(i+1)],['f-cut'+i,'女生 · '+t+' / 发型 '+(i+1)]]),
+ ride:[['m-helmet','行健西路 · 头盔与系带'],['f-cycle','致远桥 · 共享单车'],['f-shore','镜湖岸边'],['eBike-pov','第一人称 · 电动车'],['share-pov','第一人称 · 单车'],['wheel-pov','驾驶座 · 方向盘'],['atRest-0','自然垂手'],['share-0','握住车把'],['eBike-1','电动车扶把']],
+ light:[['m-night','夜间 · 图书馆'],['f-rain','小雨 · 持伞'],['m-cloud','阴天 · 跑道'],['f-lecture','博一阶梯教室'],['m-dining','梅苑自选餐厅'],['f-school','跟随相机 · 广场']]
+}
+let list=[],active=0
+const dialog=$('dialog')
+function enlarge(i){
+ active=(i+list.length)%list.length
+ const [path,label]=list[active]
+ put('#caption',label+'　'+(active+1)+' / '+list.length)
+ $('#zoom').src=path;$('#original').href=path
+ if(!dialog.open)dialog.showModal()
+}
+$('#minus').onclick=()=>enlarge(active-1);$('#plus').onclick=()=>enlarge(active+1)
+$('#close').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')enlarge(active-1);if(e.key==='ArrowRight')enlarge(active+1)}
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+tabs('#galleryTabs',[['close','细节'],['face','脸型与发型'],['wear','穿搭'],['back','背面'],['ride','骑行与手部'],['light','环境光']],k=>{
+ $('#photos').replaceChildren()
+ list=groups[k].map(([key,name])=>['实机截图/新版/'+key+'.jpg',name])
+ list.forEach(([url,name],i)=>{
+  const b=document.createElement('button'),a=document.createElement('img'),s=document.createElement('span')
+  a.loading='lazy';a.src=url;a.alt=name;s.textContent=name
+  b.append(a,s);b.onclick=()=>enlarge(i);$('#photos').append(b)
+ })
+})
+;['步态与转向','楼梯与翻越','上下车与乘车','入座与运动','横移和后撤'].forEach((title,i)=>{
+ const a=document.createElement('a');a.href='实机截图/motion_0'+(i+1)+'.jpg';a.textContent='0'+(i+1)+'　'+title;$('#sheets').append(a)
+})
+const row=(arr,k='td')=>'<tr>'+arr.map(v=>'<'+k+'>'+v+'</'+k+'>').join('')+'</tr>'
+$('#gait').innerHTML=report.gait.map(([s,k,a,u,b,v])=>row([s+' · '+k,n(a,2),n(b,2),n(u,4),n(v,4)])).join('')
+const mem=s=>n(s.process,0)+' / '+n(s.maxprocess,0)
+function table(which){
+ const both=which.startsWith('both'),key=which.includes('f')?'f':'b'
+ $('#benchHead').innerHTML=row(both?['场景','原 FPS','新 FPS','原 P95','新 P95','原显存 MiB','新显存 MiB']:['场景','FPS','P95','P99','最长帧','显存 MiB','速度 km/h','附近人数'],'th')
+ $('#benchBody').innerHTML=report.cases.map(c=>{
+  const h='<a href="实机截图/跑测/'+(key==='f'?'releaseF':'release01')+'-'+c.key+'.jpg">'+c.title+'</a>'
+  const a=key==='f'?c.w:c.a,b=c[key]
+  return row(both?[h,n(a.fps),n(b.fps),n(a.p95),n(b.p95),mem(a),mem(b)]:[h,n(b.fps),n(b.p95),n(b.p99),n(b.peak),mem(b),n(b.speed),n(b.npc)])
+ }).join('')
+ if(both)all('#benchBody tr').forEach(tr=>{tr.children[2].classList.add('hot');tr.children[4].classList.add('hot')})
+ put('#method','显存栏为均值 / 采样峰值。帧耗时单位为毫秒。'+(key==='f'?'女生单轮':'男生两轮合并')+'，升级后各场景平均 '+n(min(key,'fps'))+' 至 '+n(max(key,'fps'))+' FPS，最长单帧 '+n(max(key,'peak'))+' 毫秒。')
+}
+all('[data-bench]').forEach(b=>b.onclick=()=>{sel('#compareTabs',b);table(b.dataset.bench)})
+table('both')
+const cnt=i=>i.toLocaleString('en-US')
+put('#motionText','男女各 16 组校园动作，共 '+cnt(report.frames)+' 个角色状态帧。另有 '+cnt(report.pairs)+' 对实机连续帧。近景与日常第三人称分别调用两档主角网格，远处恢复原有精度。')
+put('#npcText','对照 '+cnt(report.npc.actors)+' 个 NPC 姿态，骨骼矩阵元素差值最大为 '+report.npc.maxDifference+'。带人流的 18 条室内路线在两种视角下均通过。校车路测中，原版与升级版都出现过一次行人紧邻车身的记录。')
+put('#saveText','在独立浏览器中用旧版存档继续游玩，设置一致，位置差 '+report.save.toFixed(3)+' 米。检查 '+report.controls+' 组键鼠记录、'+report.phone+' 个触屏操作及换装与视角切换。')
+const repeat=report.repeat[1]
+put('#switchResult','在图书馆广场站立、操场冲刺和镜湖骑行时，每种状态按 12 次 V 键。升级版三段的帧间隔 P95 依次为 '+repeat.map(x=>n(x.p95)).join('、')+' 毫秒，最长 '+n(Math.max(...repeat.map(x=>x.peak)))+' 毫秒。另一次包含换装和菜单的独立检查中，视角切换窗口出现过 '+n(report.pov[1])+' 毫秒的浏览器帧回调间隔。两次测试独立计数。')
+</script></body></html>

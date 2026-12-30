@@ -1,0 +1,2 @@
+# Optional separate CPython 3.13 environment for tools/hero_blender.py only
+bpy==5.2.6

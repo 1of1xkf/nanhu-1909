@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南湖 1909 · 主角实机动作对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101615;color:#f3f3eb;font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif}button,input{font:inherit;cursor:pointer}button{color:inherit;background:transparent;border:0;line-height:1;padding:10px 13px;border-radius:6px;white-space:nowrap}button:hover{background:#25302e}button[aria-pressed=true],button.main{background:#ede7d1;color:#122321}button:focus-visible,input:focus-visible{outline:2px solid #c1dcd3;outline-offset:3px}main{margin:auto;width:min(1390px,100%);height:100vh;height:100svh;min-height:610px;display:grid;grid-template-rows:auto auto minmax(300px,1fr) auto;gap:14px;padding:18px clamp(15px,3vw,48px) 20px}header,.flex,.controls,.bar,.note,.mode{display:flex;align-items:center;gap:9px}header,.note{justify-content:space-between}.logo{font:600 22px Georgia,serif;letter-spacing:1.7px}strong{font:500 16px system-ui;border-left:1px solid #465651;padding-left:17px;margin-left:10px}.mode{gap:3px;background:#1c2624;padding:3px;border-radius:9px}.mode button{padding:9px 15px}nav{overflow:auto;display:flex;gap:4px;scrollbar-width:thin;scrollbar-color:#475451 transparent;color:#c7d1cc;padding:0 0 3px}nav button{padding:11px 13px}nav button[aria-pressed=true]{color:#c1e2d3;background:#23443c}
+.stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(4px,.8vw,12px);border-radius:9px;background:#0c1211;overflow:hidden}.screen{position:relative;display:flex;justify-content:center;align-items:center;max-height:100%;max-width:49.5%;aspect-ratio:624/750;height:100%;width:auto;flex:0 1 auto;overflow:hidden}canvas{display:block;width:100%;height:100%;object-fit:contain}.single .screen{max-width:100%}.stage[mode=after] .old,.stage[mode=before] .now{display:none}.label{position:absolute;left:9px;top:9px;background:#101615cc;backdrop-filter:blur(9px);color:#fff;font-weight:500;font-size:13px;padding:5px 10px;border-radius:4px}.now .label{background:#184c3ee6}#message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0e211fed;padding:12px 20px;border-radius:5px;white-space:nowrap}.bar{gap:16px;margin:1px 0 10px}.bar div{font:14px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#d7ded9}
+input{accent-color:#a6d4bb;flex:1;min-width:70px;height:17px;margin:0}.controls{justify-content:space-between;flex-wrap:wrap;gap:6px}.controls button{padding:11px 15px}.controls .main{min-width:96px;font-weight:600}.speed{display:flex;gap:2px;background:#1a2221;border-radius:7px}.note{margin-top:10px;font-size:13px;color:#a2b0aa;gap:14px}.note span:first-child{color:#cbd7d1}.small{font:12px Georgia,serif;letter-spacing:2.5px;color:#a4b3ac}
+@media(max-width:715px){main{gap:10px;padding:14px;min-height:550px;height:auto;grid-template-rows:auto auto auto auto}.logo{font-size:18px}strong{display:none}.mode button{font-size:12px;padding:8px 10px}nav button{font-size:13px;padding:11px}.stage{border-radius:5px;min-height:0}.screen{width:49.5%;height:auto;max-height:61svh}.single .screen{width:100%}.label{font-size:11px;top:5px;left:5px;padding:4px 7px}.note{align-items:start}.note span:last-child,.small{display:none}.controls{justify-content:center}.controls .flex,.speed{justify-content:space-between;width:100%}.controls button{padding:12px 13px}.bar{gap:10px;margin-top:8px}#message{font-size:13px}}
+</style>
+<main>
+<header><div class="flex"><div class="logo">南湖 1909</div><strong>主角实机动作对照</strong></div><div class="mode" aria-label="画面对照方式">
+<button data-mode="both" aria-pressed="true">双画面</button><button data-mode="after">升级后</button><button data-mode="before">原版</button></div></header>
+<nav aria-label="动作"></nav>
+<div class="stage" mode="both">
+ <div class="screen old"><canvas width="624" height="750" aria-label="升级前"></canvas><div class="label">原版</div></div>
+ <div class="screen now"><canvas width="624" height="750" aria-label="升级后"></canvas><div class="label">升级后</div></div>
+ <div id="message" role="status" hidden></div>
+</div>
+<footer>
+ <div class="bar"><span class="small">60 Hz</span><input id="slider" type="range" min="0" max="95" value="0" aria-label="帧号"><div id="number">001 / 096</div></div>
+ <div class="controls">
+  <div class="flex"><button class="main" id="play">暂停</button><button id="prev">← 上一帧</button><button id="next">下一帧 →</button></div>
+  <div class="speed" aria-label="回放速度"><button data-rate=".125">⅛ 倍</button><button data-rate=".25">¼ 倍</button><button data-rate=".5" aria-pressed="true">半速</button><button data-rate="1">原速</button></div>
+ </div>
+ <div class="note"><span id="hint"></span><span>同输入实机连续帧　·　空格暂停，方向键逐帧　·　帧序列仅用于动作观察</span></div>
+</footer>
+</main>
+<script>
+const sets=[
+ ['sprint','冲刺',96,'第一运动场　/　注意手肘与肋侧的距离，以及对侧肩胯的配合。'],
+ ['jump','起跳与落地',90,'第一运动场　/　第 15 帧输入跳跃，观察预蹲、摆臂、腾空和落地缓冲。'],
+ ['jog','慢跑',96,'第一运动场　/　看膝盖前摆与脚跟回收。'],
+ ['walk','步行背影',106,'第一运动场　/　看鞋底离地和背包继身体之后的轻微摆动。'],
+ ['turn','转身与停步',114,'第一运动场　/　相同方向输入，观察头部、肩线、腰胯和最后一步。'],
+ ['up','上楼梯',95,'图书馆　/　看重心抬升与踏步接触。'],
+ ['cycle','单车',105,'致远桥　/　看膝盖随曲柄的伸屈以及手腕姿态。'],
+ ['ebike','电动车',94,'行健西路　/　观察扶把、视线和头盔与下颌的贴合。'],
+ ['close','男生近景',146,'第一运动场　/　近景环绕，观察分层发束、鼻翼轮廓和眼睛高光。'],
+ ['inspect','女生近景',146,'第一运动场　/　近景环绕，观察眼睑、耳前碎发和皮肤层次。']
+]
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const btn=$('#play'),slider=$('#slider'),msg=$('#message'),stage=$('.stage')
+const boards=all('canvas').map(el=>el.getContext('2d',{alpha:false}))
+const z=n=>String(n).padStart(3,'0')
+let set=0,seq=0,images=[],running=true,rate=.5,now=0,shown=-1,ready=false,last=0
+const choose=(sel,on)=>all(sel).forEach(el=>el.setAttribute('aria-pressed',String(el===on)))
+function show(){
+ const i=Math.floor(now),n=sets[set][2]
+ if(i===shown||!images[i]?.every(image=>image?.naturalWidth))return
+ for(let j=0;j<2;j++)boards[j].drawImage(images[i][j],0,0)
+ shown=i;slider.value=i;$('#number').textContent=z(i+1)+' / '+z(n)
+}
+function run(active){
+ running=active;last=0;btn.textContent=active?'暂停':'播放'
+}
+async function load(k){
+ const token=++seq;ready=false;set=k;now=0;shown=-1;images=[]
+ const [id,title,count,hint]=sets[k]
+ $('#hint').textContent=hint
+ slider.max=count-1;slider.value=0
+ const b=all('nav button')[k]
+ choose('nav button',b);b.scrollIntoView({block:'nearest',inline:'nearest'})
+ msg.hidden=false;msg.textContent='读取实机帧…'
+ let next=0,done=0
+ async function fetchPair(){
+  while(token===seq&&next<count){
+   const i=next++,pair=['before','after'].map(v=>{
+    const el=new Image()
+    el.src='动作帧/'+v+'/'+id+'/'+z(i)+'.jpg';return el
+   })
+   await Promise.all(pair.map(el=>el.decode()))
+   if(token!==seq)return
+   images[i]=pair;done++
+   if(!i)show()
+   if(done%8===0)msg.textContent='读取实机帧　'+Math.round(done/count*100)+'%'
+  }
+ }
+ try{
+  await Promise.all(Array.from({length:5},fetchPair))
+  if(token!==seq)return
+  ready=true;last=0;show();msg.hidden=true
+ }catch(e){if(token===seq){msg.textContent='请将网页和动作帧目录放在一起';run(false)}}
+}
+function step(delta){
+ run(false);now=(Math.floor(now)+sets[set][2]+delta)%sets[set][2];show()
+}
+function tick(t){
+ if(ready&&running&&!document.hidden){
+  now=(now+(last?Math.min(70,t-last)*.06*rate:0))%sets[set][2]
+  last=t;show()
+ }
+ requestAnimationFrame(tick)
+}
+sets.forEach(([id,title],i)=>{
+ const b=document.createElement('button')
+ b.textContent=title;b.onclick=()=>load(i);b.dataset.name=id;$('nav').append(b)
+})
+all('[data-mode]').forEach(b=>b.onclick=()=>{
+ stage.setAttribute('mode',b.dataset.mode);stage.classList.toggle('single',b.dataset.mode!=='both')
+ choose('[data-mode]',b)
+})
+all('[data-rate]').forEach(b=>b.onclick=()=>{rate=Number(b.dataset.rate);choose('[data-rate]',b);run(true)})
+btn.onclick=()=>run(!running);$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+stage.onclick=btn.onclick
+slider.oninput=()=>{run(false);now=+slider.value;show()}
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){
+  e.preventDefault()
+  if(e.code==='Space')run(!running)
+  else step(e.code==='ArrowRight'?1:-1)
+ }
+}
+document.addEventListener('visibilitychange',()=>{last=0})
+load(Math.max(0,sets.findIndex(s=>s[0]===location.hash.slice(1))))
+requestAnimationFrame(tick)
+</script>

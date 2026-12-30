@@ -1,0 +1,7 @@
+* -text
+*.js linguist-language=JavaScript
+assets/*.js linguist-generated=true
+src/data_*.js linguist-generated=true
+src/yardFibres.js linguist-generated=true
+src/yardShapes.js linguist-generated=true
+campus/vendor/** linguist-vendored=true

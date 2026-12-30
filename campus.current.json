@@ -1,0 +1,86 @@
+{
+  "tag": "V59",
+  "package": "南湖校园_V59_可编辑工程.zip",
+  "sha256": "cb0898ec442300249b24cfe3f619c1a052c3169ecd6b70304d4801064df4725e",
+  "fileCount": 1287,
+  "archiveBytes": 538334338,
+  "webCheck": [
+    {
+      "step": "web/export.py",
+      "seconds": 15.02,
+      "exitCode": 0
+    },
+    {
+      "step": "web/assemble.py",
+      "seconds": 0.69,
+      "exitCode": 0
+    },
+    {
+      "step": "web/visit.py",
+      "seconds": 0.56,
+      "exitCode": 0
+    },
+    {
+      "step": "web/parity.py",
+      "seconds": 3.61,
+      "exitCode": 0
+    },
+    {
+      "step": "art/test_focus.py entry",
+      "seconds": 23.71,
+      "exitCode": 0
+    }
+  ],
+  "parity": {
+    "version": 1,
+    "views": 273,
+    "palette": 2364,
+    "packs": 29,
+    "meshParts": 1361,
+    "triangles": 8329066,
+    "simulatedParticles": 3328,
+    "index32": [
+      {
+        "name": "校界外缓冲",
+        "vertices": 78012
+      },
+      {
+        "name": "地貌·远山",
+        "vertices": 143853
+      },
+      {
+        "name": "步行·路缘石",
+        "vertices": 89962
+      },
+      {
+        "name": "图书馆·书库与检索",
+        "vertices": 479664
+      },
+      {
+        "name": "图书馆·阅览席与学习桌",
+        "vertices": 67400
+      },
+      {
+        "name": "博学楼·五号楼·教室外框与挑檐",
+        "vertices": 69904
+      },
+      {
+        "name": "矿业科学中心·条窗与风口",
+        "vertices": 70104
+      },
+      {
+        "name": "光明使者·沿阶草",
+        "vertices": 80121
+      },
+      {
+        "name": "停车·坡地车辆",
+        "vertices": 241745
+      }
+    ],
+    "instances": 93471,
+    "coordinatesXYmm": 0.244140625,
+    "coordinatesZmm": 0.1220703125,
+    "byteExactOnGrid": true,
+    "lightProbes": 96337920
+  }
+}
