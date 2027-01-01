@@ -2,8 +2,8 @@
 // Keep updates atomic: an interrupted install leaves the last shell usable.
 const ROOT=self.registration.scope
 const prefix='nh1909-shell-'+new URL(ROOT).pathname+'-'
-const name=prefix+'7ca2b875867a420a'
-const shell=["./","assets/wind.svg","assets/cover.jpg","assets/interface.css","assets/favicon.png","assets/nanhu-ae049a7b562f.js"].map(f=>new URL(f,ROOT).href)
+const name=prefix+'b5c471e5f13a8434'
+const shell=["./","assets/wind.svg","assets/cover.jpg","assets/interface.css","assets/favicon.png","assets/nanhu-668cd8e0617d.js"].map(f=>new URL(f,ROOT).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(name)
  await c.addAll(shell.map(f=>new Request(f,{cache:'no-cache',credentials:'same-origin'})))
