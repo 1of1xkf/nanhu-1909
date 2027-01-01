@@ -38,7 +38,7 @@ python tools/build_web.py
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ~~~
 
-打开 [本地预览](http://127.0.0.1:8000/)。构建工具只生成文件，不会发布站点。再次导出时可用 `--out dist-next` 指定新的目录。浏览器的离线缓存功能需要 HTTPS 或本机回环地址。
+打开 [本地预览](http://127.0.0.1:8000/)。构建工具只生成文件，不会发布站点。再次导出时可用 `--out dist-next` 指定新的目录。浏览器的离线缓存功能需要 HTTPS 或本机回环地址。 同目录的 [haoxue.html](https://1of1xkf.github.io/nanhu-1909/haoxue.html) 提供好学楼入口。旧版首次重访可能显示缓存首页，直接访问这个入口也能载入新菜单。升级后联网优先检查首页，断网时使用最后一份完整缓存。
 
 | 修改内容 | 入口 |
 | --- | --- |

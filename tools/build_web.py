@@ -106,6 +106,14 @@ def buildgame(stage,out):
  s=replace(s,"  progress(.88,'整理校园道路与人流');","  loaded();progress(.88,'整理校园道路与人流');")
  put(p,s)
  p=stage/'src/menu.js';s=text(p)
+ # A real file bypasses the cache-only home pages shipped before V59.2.
+ # Select a named spot through the normal menu and leave the save alone
+ # until the player chooses to travel. The offline game stays unchanged.
+ s=replace(s,"  const zone=elem('','fitting')","""  this.haoxue=/\\/haoxue(?:\\.html)?$/.test(location.pathname)?spots.findIndex(p=>p.name==='好学楼'):-1
+  const zone=elem('','fitting')""")
+ s=replace(s,"   }else add('走进南湖',", """   }else if(this.haoxue>=0){
+    add('前往好学楼',()=>x.begin(this.haoxue))
+   }else add('走进南湖',""")
  s=replace(s,'<a href="assets/资料与署名.txt"','<a href="credits.html" target="_blank" rel="noopener">游戏署名 ↗</a>　<a href="assets/资料与署名.txt"')
  put(p,s)
  build.compile(out='web.js',root=stage)
@@ -121,11 +129,14 @@ def buildgame(stage,out):
  html=replace(html,'<title>南湖 1909 · NANHU 1909</title>','''<title>南湖 1909 · 中国矿业大学南湖校园开放世界</title>
  <meta name="description" content="骑车穿过林荫道，沿着镜湖看晚霞，坐一班夜间校园小巴。无需登录，在浏览器中自由探索南湖校园。">
  <link rel="apple-touch-icon" href="assets/favicon.png">''')
+ html=replace(html,'南湖校区游戏画面','南湖校园游戏画面')
+ html=replace(html,'<span>南湖校区</span>','<span>南湖校园</span><span style="font:500 .88em Georgia,serif;letter-spacing:.06em">V59.2</span>')
+ html=replace(html,'<meta charset="utf-8">','<meta charset="utf-8">\n <meta name="nanhu-web" content="'+jsname+'">')
  html=replace(html,'<div id="bar"><div></div></div>','''<div id="bar"><div></div></div>
      <span id="netStatus">首次加载建议使用 Wi-Fi</span>''')
  html=cut(html,' <script src="assets/manifest.js">','</body>',""" <script>
  if('serviceWorker' in navigator&&window.isSecureContext){
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
  }
  function loadFailed(){
   document.getElementById('why').textContent='游戏程序加载中断，请检查网络后重新载入。'
@@ -135,8 +146,9 @@ def buildgame(stage,out):
  <script src="assets/"""+jsname+"""" onerror="loadFailed()"></script>
  """)
  put(out/'index.html',html)
+ put(out/'haoxue.html',html)
  shell=['./','assets/wind.svg','assets/cover.jpg','assets/interface.css','assets/favicon.png','assets/'+jsname]
- rev=sha(b''.join((out/(x if x!='./' else 'index.html')).read_bytes() for x in shell))
+ rev=sha((L/'sw.template.js').read_bytes()+b''.join((out/(x if x!='./' else 'index.html')).read_bytes() for x in shell))
  sw=text(L/'sw.template.js').replace('__SHELL__',j(shell)).replace('__REV__',rev[:16])
  put(out/'sw.js',sw)
  put(out/'操作说明.md',cut(text(out/'操作说明.md'),'解压整个文件夹。','第一次建议选','建议使用新版桌面 Edge 或 Chrome，并开启硬件加速和 WebGL 2。首次访问请保持网络畅通。也可在手机上横屏使用触屏操作。已加载资源会尽可能保留在当前浏览器中。\n\n'))
