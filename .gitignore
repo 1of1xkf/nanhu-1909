@@ -6,7 +6,10 @@ __pycache__/
 *.log
 *.blend1
 /dist/
-/交付/
+/交付/*
+!/交付/博学楼/
+/交付/博学楼/*
+!/交付/博学楼/楼层导览.html
 /建模基线/
 /work/*
 !/work/inst.json

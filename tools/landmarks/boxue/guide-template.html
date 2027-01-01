@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>博学楼导览 · 南湖 1909</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193833;--pale:#f5f5ee;--green:#115951;--line:#cbd5cd;--soft:#566d6a;--wash:#fefefa;--rust:#90421d}
+body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.58 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,p{margin:0}a{color:var(--green)}button,select,input{color:inherit;font:inherit;cursor:pointer}button{padding:0;border:0;background:none}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c78043;outline-offset:3px}
+main{max-width:1280px;margin:0 auto;padding:25px clamp(16px,4vw,62px)}
+header,nav,.row,.scale,.key{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid #b0bfb4;padding-bottom:21px}
+h1{font:600 clamp(26px,3vw,38px) "Songti SC","SimSun",serif;letter-spacing:.07em;margin:5px 0 0}
+small,.kicker{font-size:12px;letter-spacing:.12em;color:var(--soft);font-weight:500}
+.kicker{letter-spacing:.21em;font-family:Georgia,serif;font-size:13px}
+.brand{display:flex;align-items:center;gap:19px}.brand svg{color:var(--green);width:62px;height:63px}
+header a{text-decoration:none;font-size:14px;padding:7px 3px;border-bottom:1px solid #96aba1}
+nav{padding:16px 0;flex-wrap:wrap}
+.switch{display:flex;gap:4px;flex-wrap:wrap}
+.switch button{min-height:39px;min-width:46px;border-radius:6px;font-weight:600;letter-spacing:.04em}
+#blocks button{padding:7px 23px}
+#levels button{padding:7px 13px;font-size:14px}
+.switch button:hover{background:#e4eae2}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover{background:var(--green);color:white}
+#levels [aria-pressed=true]{background:#dce8dc;color:var(--green);box-shadow:inset 0 -2px var(--green)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,30%);border-radius:11px;border:1px solid var(--line);overflow:hidden;background:var(--wash)}
+figure{margin:0;position:relative;display:flex;flex-direction:column;min-width:0;background-color:#f9f9f2}
+figcaption{padding:16px 22px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+figcaption b{font-size:18px}#summary{font-size:13px;color:var(--soft)}
+#chart{width:100%;height:clamp(430px,58vh,670px);display:block;touch-action:manipulation}
+#chart text{user-select:none;pointer-events:none}
+.rm{cursor:pointer;outline:0}.rm rect{stroke:#688980;stroke-width:.19;fill:#d7e6dc}
+.rm.floorplan rect{fill:#b7d6d3;stroke:#41807e}
+.rm.guess rect{fill:#eee5cf;stroke:#9f8863;stroke-dasharray:.7 .42}
+.rm text{fill:#20423f;font-weight:600}.rm:hover rect,.rm:focus-visible rect{stroke:#bb572e;stroke-width:.58}
+.rm.active rect{fill:var(--green);stroke:#063d36;stroke-width:.47;stroke-dasharray:none}
+.rm.active text{fill:#fff}
+.scale{margin-top:auto;border-top:1px solid #d8ded3;padding:13px 20px;gap:13px}
+.key{justify-content:flex-start;flex-wrap:wrap;gap:7px 17px;color:#4f6460;font-size:12px}
+.key span{display:flex;gap:7px;align-items:center}.key i{width:14px;height:12px;display:inline-block;border:1px solid #688980;background:#d7e6dc}
+.key .a{background:#b7d6d3;border:1px solid #41807e}.key .c{background:#eee5cf;border:1px dashed #9f8863}
+.key .d{border:0;background:repeating-linear-gradient(#8d6840 0px,#8d6840 1px,#f6e2c1 1px,#f6e2c1 3px)}
+#wings{justify-content:center;padding:0 6px 4px;gap:5px}
+#wings button{min-height:30px;min-width:48px;padding:4px 12px;letter-spacing:0;font-size:13px}
+#wings [aria-pressed=true]{color:var(--green);background:#e1ebe0}
+aside{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:19px}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:7px}
+select{width:100%;border:1px solid #b1c4ba;border-radius:6px;background:#fff;padding:9px 12px;font-weight:500}
+.details{padding-top:19px;border-top:1px solid var(--line)}
+h2{font-size:26px;letter-spacing:.02em;margin:2px 0 4px}
+#category{font-weight:550;color:#515f58}
+.metrics{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;padding:15px 0}
+.metrics strong{display:block;font:500 22px/1.55 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#basis{padding:13px 15px 14px;background:#edf3eb;border-radius:6px}
+#basis.guess{background:#f6efdf}#basis.guess b{color:var(--rust)}
+#basis b{font-size:14px}#basis p,.note{font-size:13px;color:var(--soft);line-height:1.72;margin-top:4px}
+#ref{font-size:12px;display:inline-block;margin-top:8px;text-underline-offset:2px}
+#launch{display:flex;justify-content:space-between;color:white;background:var(--green);text-decoration:none;font-weight:600;border-radius:6px;padding:11px 15px}
+#launch:hover{background:#093f39}.bottom{margin-top:auto}
+footer{padding-top:15px;color:var(--soft);font-size:13px;line-height:1.8}
+[hidden]{display:none!important}
+@media(max-width:870px){main{padding:16px}article{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);padding:17px}#chart{height:clamp(350px,98vw,580px)}nav{gap:7px;padding:10px 0}#blocks button{padding:5px 14px}.scale{padding:10px 14px}figcaption{padding:12px 15px 3px}.brand svg{width:38px;height:50px}.brand{gap:12px}.key{gap:6px 11px}header{padding-bottom:13px}.details{padding-top:12px}.metrics{padding:9px 0}#levels button{min-width:40px;padding:5px 10px}.bottom .note{margin-top:7px}}
+@media(max-width:480px){.brand svg{display:none}.brand{gap:5px}header a{font-size:12px}.switch{width:100%;justify-content:space-between}#blocks button{padding:6px 12px}#levels button{font-size:13px}h1{font-size:25px}#summary{font-size:12px}#chart{height:105vw;max-height:480px}figcaption b{font-size:16px}.key{font-size:11px}}
+</style>
+<main>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 66 66" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 56h60M8 56V21l25-9 25 9v35M8 21l25 7 25-7M33 28v28M13 47l15 2m10 0 15-2M13 39l15 3m10 0 15-3M13 31l15 4m10 0 15-4M13 31v18m5-16v16m5-15v16m5-15v16m10-16v16m5-17v16m5-17v16m5-18v18"/></svg>
+  <div><div class="kicker">NANHU 1909</div><h1>博学楼导览</h1></div>
+ </div>
+ <a href="../../index.html">打开本地游戏 ↗</a>
+</header>
+<nav><div class="switch" id="blocks" aria-label="楼栋"></div><div class="switch" id="levels" aria-label="楼层"></div></nav>
+<article>
+<figure>
+ <figcaption><b id="title"></b><span id="summary"></span></figcaption>
+ <div class="switch" id="wings" aria-label="放大分区"></div>
+ <svg id="chart" role="group" aria-label="按游戏坐标绘制的楼层平面图"></svg>
+ <div class="scale"><div class="key"><span><i class="a"></i>有布置图</span><span><i></i>有门牌记录</span><span><i class="c"></i>按楼体推定</span><span><i class="d"></i>楼梯</span></div></div>
+</figure>
+<aside>
+ <div><label for="choose">选择房间或点选平面图</label><select id="choose"></select></div>
+ <div class="details" aria-live="polite">
+  <small id="zone"></small>
+  <h2 id="room"></h2><p id="category"></p>
+  <div class="metrics"><div><small>游戏内长宽约</small><strong id="size"></strong></div><div><small>面积约</small><strong id="area"></strong></div></div>
+  <div id="basis"><b id="status"></b><p id="why"></p><a id="ref" rel="noopener noreferrer" target="_blank">查看学校资料 ↗</a></div>
+ </div>
+ <div class="bottom">
+ <a id="launch"><span>到游戏中查看</span><span>→</span></a>
+ <p class="note" id="how"></p>
+ </div>
+</aside>
+</article>
+<footer>平面图取自《南湖 1909》游戏模型。尺寸按游戏内墙线估算，部分隔间、用途和门牌由楼体推定。实际位置与使用安排请以学校为准。</footer>
+</main>
+<script>
+'use strict'
+const data=/*PLAN*/
+const $=id=>document.getElementById(id)
+const building=n=>'博'+'〇一二三四五'[Number(n)]
+const category={class:'普通教室',tier:'阶梯教室',seminar:'研讨教室',study:'自习室',auditorium:'报告厅',smart:'智慧教室',office:'教学辅助用房',wc:'洗手间',cafe:'休息区',micro:'微课教室',tutorial:'教休答疑室'}
+let block='5',level=2,selection='5A203'
+let rooms,zoom=""
+function label(r){return /^\d/.test(r.id[2])?r.id.slice(1):r.wing[1]+'区'+r.id.slice(2)}
+const type=r=>r.id==='5A407'?'博学大讲堂':r.id==='5A408-2'?'值班室':category[r.kind]
+function button(parent,text,on,action){
+ const b=document.createElement('button')
+ b.textContent=text;b.setAttribute('aria-pressed',String(on));b.onclick=action
+ $(parent).append(b)
+}
+function selectRoom(r){
+ selection=r.id
+ $('choose').value=selection
+ for(const g of document.querySelectorAll('.rm')){
+   const active=g.dataset.id===selection
+   g.classList.toggle('active',active)
+   g.setAttribute('aria-pressed',String(active))
+ }
+ const [l,b,u,v]=r.rect,w=u-l,h=v-b
+ $('zone').textContent=building(block)+' · '+r.wing[1]+'区 · '+r.level+' 层'
+ $('room').textContent=label(r)
+ $('category').textContent=type(r)+'　'+r.doors.length+' 处入口'
+ $('size').textContent=Math.max(w,h).toFixed(1)+' × '+Math.min(w,h).toFixed(1)+' m'
+ $('area').textContent=Math.round(w*h)+' m²'
+ const doc=r.tags.length>0
+ $('basis').classList.toggle('guess',!doc)
+ $('status').textContent=r.plan?'有楼层布置图':doc?'有公开门牌记录':'按现有楼体推定'
+ let note=r.plan?'位置参考校方比赛教室布置图。房间尺寸按游戏楼体比例换算。':doc?
+ '校方资料中出现过该门牌。走廊侧别、开间位置和尺寸按游戏楼体推定。':'该位置按原楼体、窗格与相邻教室推定，门牌和用途尚无逐间图纸核对。'
+ if(r.register)note+=' 2021 年自习室名录登记 '+r.register+' 席。'
+ if(r.kind==='tutorial')note+=' 游戏按 2022 年教休答疑室通知布置。'
+ $('why').textContent=note
+ $('ref').hidden=!doc
+ $('ref').href=doc?data.sources[r.plan?r.tags.find(i=>data.sources[i].includes('7AAC1C8')):r.kind==='tutorial'?r.tags.find(i=>data.sources[i].includes('969801F')):r.tags[0]]:'#'
+ $('launch').href='../../index.html?boxue='+encodeURIComponent(selection)+'&floor='+level
+ $('how').textContent='加载后选“前往'+building(block)+' '+label(r)+'”，从门外走廊进入。'
+}
+
+function draw(){
+ const svg=$('chart'),floor=zoom?data.wings[block+zoom+level]:data.floors[block+level]
+ svg.replaceChildren()
+ const [x,y,u,v]=floor.bounds
+ const w=u-x,h=v-y
+ const scale=Math.max(84,w,h)/97
+ svg.style.height=innerWidth<620&&zoom&&h<w*.76?Math.max(185,Math.round(innerWidth*.68))+"px":""
+ svg.setAttribute('viewBox',[x-11*scale,y-7*scale,w+22*scale,h+17*scale].join(' '))
+ const element=(name,attrs,host=svg)=>{
+   const it=document.createElementNS('http://www.w3.org/2000/svg',name)
+   for(const [attr,value] of Object.entries(attrs))it.setAttribute(attr,value)
+   host.append(it);return it
+ }
+ function txt(cx,cy,str,size=1.75*scale,color='#526963',host=svg,anchor='middle'){
+   const el=element('text',{x:cx,y:cy,'font-size':size,'dominant-baseline':'central','text-anchor':anchor,fill:color},host)
+   el.textContent=str;return el
+ }
+ const line=(x1,y1,x2,y2,stroke='#647c74',width=.23,host=svg)=>element('line',{x1,y1,x2,y2,stroke,'stroke-width':width},host)
+ for(let i=Math.floor(x/5)*5;i<=u+5;i+=5)line(i,y-3,i,v+3,'#dfe6da',.09)
+ for(let j=Math.floor(y/5)*5;j<=v+5;j+=5)line(x-4,j,u+4,j,'#dfe6da',.09)
+ for(const [a,c,k,l,b,r,t,width] of data.links){
+  if(zoom||k!==level||!(a[0]===block||c[0]===block))continue
+  const inner=a[0]===block&&c[0]===block,hor=l!==r
+  let from=l,to=r,top=-t,bottom=-b
+  if(!inner){
+   if(hor){if(a[0]===block)to=from+6;else from=to-6}
+   else{if(a[0]===block)top=bottom-6;else bottom=top+6}
+  }
+  line(from,bottom,to,top,'#97a99a',width)
+  line(from,bottom,to,top,'#ebefe4',width-.54)
+  if(!inner){
+   const right=a[0]===block
+   const out=building(right?c[0]:a[0])
+   const tx=hor?right?to+1:from-1:l
+   const ty=hor?top:right?top-1.6:bottom+1.6
+   txt(tx,ty,out,1.65*scale,'#536e65',svg,!hor?'middle':right?'start':'end')
+  }
+ }
+ element('path',{d:floor.d,fill:'#fffef8','fill-rule':'evenodd',stroke:'#547268','stroke-width':.38,'stroke-linejoin':'round'})
+ if(level===1)for(const [wing,l,b,r,t] of data.entries){
+   if(wing[0]!==block||zoom&&wing[1]!==zoom)continue
+   const sign=Math.sign(r-l)
+   const cx=Math.max(x-6,Math.min(u+6,l))
+   line(cx,-b,r,-b,'#aa5628',.35)
+   element('path',{d:'M'+r+' '+(-b)+'l'+(-sign*1.73)+' -1.02v2.04Z',fill:'#aa5628'})
+   txt(cx,-b-1.6,'入口',1.57*scale,'#924422')
+ }
+ for(const [wing,low,hi,l,b,face,width,run] of data.stairs){
+   if(wing[0]!==block||level<low||level>hi||zoom&&wing[1]!==zoom)continue
+   const g=element('g',{transform:'translate('+l+' '+(-b)+') rotate('+({N:0,S:180,E:90,W:-90}[face])+')'})
+   element('rect',{x:-width/2,y:-run-1.57,width,height:run+1.57,fill:'#f0dfba',stroke:'#8d6840','stroke-width':.17},g)
+   for(let i=1;i<=6;i++)line(-width*.48,-i*run/6,width*.48,-i*run/6,'#8d6840',.14,g)
+   line(0,0,0,-run,'#8d6840',.21,g)
+ }
+ if(block==='5'&&(!zoom||zoom==='A')&&(level===2||level===3))txt(-92.88,153.76,'学生休息区',1.58,'#4d7165')
+ for(const r of rooms){
+   const [a,b,c,d]=r.rect,name=label(r),length=c-a,depth=d-b
+   const short=/^\d/.test(r.id[2])?r.id.slice(1):r.id.slice(2)
+   const g=element('g',{class:'rm '+(r.plan?'floorplan':r.tags.length?'code':'guess'),
+    'data-id':r.id,tabindex:0,role:'button','aria-label':name+' '+type(r)})
+   const tip=element('title',{},g);tip.textContent=name+' · '+type(r)
+   element('rect',{x:a,y:-d,width:length,height:depth,rx:.16},g)
+   const angle=length<depth*.74?-90:0
+   const chars=/[\u4e00-\u9fff]/.test(short)?short.length:short.length*.622
+   const size=Math.min((innerWidth<620?3.96:zoom?2.08:2.71)*scale,(angle?depth:length)*.86/(chars+.18),(angle?length:depth)*.42)
+   const tx=(a+c)*.5,ty=-(b+d)*.5
+   const text=txt(tx,ty,short,size,'#254738',g)
+   if(angle)text.setAttribute('transform','rotate(-90 '+tx+' '+ty+')')
+   for(const [dx,dy] of r.doors){
+    const flat=Math.min(Math.abs(dy-d),Math.abs(dy-b))<.05
+    line(dx-(flat?.83:0),-dy-(flat?0:.83),dx+(flat?.83:0),-dy+(flat?0:.83),'#fffef8',.63,g)
+   }
+   g.onclick=()=>selectRoom(r)
+   g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectRoom(r)}}
+ }
+ if(!rooms.length)for(const [wing,low,hi,l,b] of data.stairs)if(hi===6)txt(l+4.53,-b-3.6,wing[1]+'区',1.46)
+ const mx=x+1.2,my=v+6.6*scale
+ line(mx,my,mx+10,my,'#34574d',.29)
+ for(let i=0;i<3;i++)line(mx+i*5,my-.61,mx+i*5,my+.21,'#34574d',.2)
+ txt(mx+11.49,my-.19,'10 m',1.68*scale,'#34574d',svg,'start')
+ const north=element('g',{transform:'translate('+(u+5.3*scale)+' '+(y+2.3*scale)+') scale('+scale+')'})
+ txt(0,-3.95,'北',1.86,'#254d44',north)
+ element('path',{d:'M0 -2.4L1.16 1.9 0 1.26 -1.16 1.9Z',fill:'#174b43'},north)
+}
+function show(){
+ const name=building(block)
+ if(!data.floors[block+level])level=1
+ if(!data.wings[block+zoom+level]||level===6)zoom=''
+ rooms=data.rooms.filter(r=>r.wing[0]===block&&r.level===level&&(!zoom||r.wing[1]===zoom))
+ rooms.sort((a,b)=>a.wing.localeCompare(b.wing)||a.id.localeCompare(b.id,'zh-CN',{numeric:true}))
+ $('blocks').replaceChildren();$('levels').replaceChildren();$('wings').replaceChildren()
+ if(level<6)for(const a of ['','A','B','C']){
+   if(a&&!data.wings[block+a+level])continue
+   button('wings',a?a+' 区':'整层',zoom===a,()=>{zoom=a;show()})
+ }
+ for(const n of '12345')button('blocks',building(n),block===n,()=>{block=n;zoom='';show()})
+ for(let k=1;k<=(block==='5'?6:5);k++)button('levels',k===6?'设备层':k+' 层',k===level,()=>{level=k;show()})
+ $('title').textContent=name+' · '+level+' 层'
+ $('summary').textContent=rooms.length?(zoom?zoom+' 区　':'')+rooms.length+' 个房间':'局部设备层'
+ const list=$('choose');list.replaceChildren()
+ for(const r of rooms)list.add(new Option(label(r)+'　'+type(r),r.id))
+ list.onchange=()=>selectRoom(rooms.find(r=>r.id===list.value))
+ list.disabled=!rooms.length
+ draw()
+ if(rooms.length)selectRoom(rooms.find(r=>r.id===selection)||rooms[0])
+ else{
+  list.add(new Option('博五顶部小间'))
+  $('zone').textContent='博五 · A B C 区'
+  $('room').textContent='设备层'
+  $('category').textContent='从五层楼梯间上行'
+  $('size').textContent='—';$('area').textContent='—'
+  $('basis').classList.add('guess');$('status').textContent='按现有楼体推定'
+  $('why').textContent='游戏保留了三个退台小间。各区独立，由本区五层楼梯进入。'
+  $('ref').hidden=true;$('launch').href='../../index.html'
+  $('how').textContent='按 N 进入博学楼导览，选择博五五层。'
+ }
+}
+matchMedia('(max-width:619px)').addEventListener('change',show)
+show()
+</script>
+</html>

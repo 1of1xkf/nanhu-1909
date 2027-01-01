@@ -43,7 +43,8 @@ export const spots=[
  {name:'不显山',sub:'题名石 · 林下小径',x:-206.76,y:-370.09,yaw:2.575,pitch:-.129,hour:14.92},
  {name:'同功亭',sub:'不显山 · 双檐石阶',x:-187.04,y:-417.21,yaw:3.139,pitch:.055,hour:10.43},
  {name:'图书馆南侧',sub:'下广场 · 钟楼方向',x:-195.25,y:196.415,yaw:2.263,pitch:-.097,hour:15.52},
- {name:'东门校徽',sub:'门前仰望校名',x:358.51484,y:-172.51959,yaw:-.986,pitch:.145,hour:9.24}
+ {name:'东门校徽',sub:'门前仰望校名',x:358.51484,y:-172.51959,yaw:-.986,pitch:.145,hour:9.24},
+ {name:'好学楼',sub:'行健楼北侧 · 玻璃连廊',x:402.70171,y:148.12244,yaw:2.754,pitch:.329,hour:16.1}
 ]
 export const positions=['连帽衫','轻便短袖','慢跑装','长袖衫','格子衬衫','夹克','球衣']
 export function look(options){

@@ -6,6 +6,7 @@ import {DeerGarden,isYardAnimal} from './yard.js'
 import {updateBounds,inView} from './skinBounds.js'
 import {InteriorDepth} from './interiorDepth.js'
 import {RoomPlanes} from './roomPlanes.js'
+import {Teaching} from './boxue.js'
 import {CampusView} from '../campus/engine.js'
 import air from '../campus/air.glsl'
 import surface from '../campus/surface.glsl'
@@ -434,6 +435,7 @@ export class GameView extends CampusView {
  connect(data){
   data.groups=data.groups.filter(g=>!isYardAnimal(g.name))
   super.connect(data)
+  if(data.cfg.boxue)this.teaching=new Teaching(this,data)
   this.pavingData=data
   this.reflector.install()
   if(this.clip&&!this.lite)this.roomPlanes=new RoomPlanes(this)
@@ -457,6 +459,11 @@ export class GameView extends CampusView {
   super.setQuality(q)
   if(this.actors&&q!==before)this.actors.configure()
  }
+ updateGeometry(p,force=false){
+  const changed=!this.lastPos.equals(p)
+  super.updateGeometry(p,force)
+  this.teaching?.update(p,force||changed&&this.lastPos.equals(p))
+ }
  scene(camera,target){
   if(camera===this.twin){
    if(!this.reflector.accept(camera,target))return
@@ -467,6 +474,7 @@ export class GameView extends CampusView {
    this.rear.draw((eye,buffer)=>this.rearView.render(eye,buffer))
   }
   super.scene(camera,target)
+  this.teaching?.draw(camera)
   this.yard?.draw(camera)
   if(this.actors)this.actors.draw(camera)
   if(this.precipitation?.rain.visible&&this.u.reflection.value<.5)this.r.render(this.precipitation.scene,camera)

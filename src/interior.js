@@ -65,17 +65,52 @@ export function furniture(g){
   if(!grid.has(k))grid.set(k,[])
   grid.get(k).push(b)
  }
+ // Only expose the ends of new desk rows, keeping the index and choice
+ // of the original NPC seats unchanged. Match the instance transform exactly.
+ const school=g.cfg.boxue,levelOffset=1e8
+ if(school)for(const [id,x,y,z,c,s,cols,rows,pitch,stride,rise,code] of school.banks){
+  const room=school.rooms[id],yaw=atan2(s,-c)
+  const label=code===2?'坐下自习':code===3?'入座听讲':'坐下听课'
+  for(let j=0;j<rows;j++)for(const side of [-1,1]){
+   const i=side<0?0:cols-1
+   if(cols===1&&side===1)continue
+   const X=x+i*pitch*c-j*stride*s,Y=y+i*pitch*s+j*stride*c
+   const k=cell(X,Y)+room.level*levelOffset
+   if(!grid.has(k))grid.set(k,[])
+   grid.get(k).push({kind:'seat',x:X,y:Y,z:z+(j>>1)*rise,yaw,h:.458,
+     name:label,label,activity:'lecture',study:true,capacity:1,room,
+     aisle:cols===1?(room.rect[0]+room.rect[2]-2*X)*c+(room.rect[1]+room.rect[3]-2*Y)*s>0?-1:1:-side,edge:0})
+  }
+ }
+ for(const [x,y,z,k] of school?.lounge||[]){
+  const key=cell(x,y)+k*levelOffset
+  if(!grid.has(key))grid.set(key,[])
+  grid.get(key).push({kind:'seat',name:'学生休息区',label:'坐下休息',x,y,z,
+    h:.515,yaw:PI,lounge:true,capacity:1})
+ }
  g.forSeats=(p,fn)=>{
   const k=cell(p.x,p.y)
+  // The desks above and below this player share the same XY grid cell.
+  // Keep the original seat index untouched and only scan this storey.
+  const level=school?1+Math.round((p.z-school.terrain-school.floor)/school.storey):0
+  const upper=level>=1&&level<=5&&p.x>-350&&p.x<-25&&p.y>-267&&p.y<37?k+levelOffset*level:null
   for(let h of around){
    const q=grid.get(k+h)
    if(q)for(let j=0;j<q.length;j++)fn(q[j])
+   if(upper===null)continue
+   const row=grid.get(upper+h)
+   if(row)for(let j=0;j<row.length;j++)fn(row[j])
   }
  }
 }
 export function seatDistance(b,p){
  if(b.taken||abs(b.x-p.x)>2.62||abs(b.y-p.y)>2.62||abs(b.z-p.z)>(b.backs?.35:.58))return Infinity
+ if(b.room){
+  const [l,t,u,v]=b.room.rect
+  if(p.x<l||p.x>u||p.y<t||p.y>v)return Infinity
+ }
  const [r,f]=unoffset(b,p.x,p.y)
+ if(b.lounge&&(f<.28||f>1.54||abs(r)>.75))return Infinity
  if(b.activity==='lecture'&&(r*b.aisle<.272||abs(f)>.532))return Infinity
  if(b.eat&&(f>.231||r*b.aisle<-.285))return Infinity
  if(b.study&&f>.456)return Infinity

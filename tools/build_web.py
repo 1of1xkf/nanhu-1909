@@ -55,7 +55,13 @@ def buildgame(stage,out):
  for x in ['wind.svg','cover.jpg','arrive.jpg','favicon.png','THREE-LICENSE.txt','资料与署名.txt','地理数据.zip','outer-data.zip']:
   assert 'assets/'+x in allowed
   shutil.copyfile(R/'assets'/x,assets/x)
- for x in ['素材与署名.md','操作说明.md']:shutil.copyfile(R/x,out/x)
+ guide='交付/博学楼/楼层导览.html'
+ webguide='boxue/plan/guide.html'
+ assert guide in allowed
+ # The two levels below the web root match the offline relative links.
+ put(out/webguide,text(R/guide).replace('打开本地游戏','打开游戏'))
+ for x in ['素材与署名.md','操作说明.md']:
+  put(out/x,text(R/x).replace(guide,webguide).replace('请把导览保留在原目录。',''))
  world=readjs('manifest')
  packs={}
  def split(name,b):
@@ -112,8 +118,8 @@ def buildgame(stage,out):
 """
  put(assets/'interface.css',css)
  html=text(R/'index.html')
- html=replace(html,'<title>南湖 1909 · NANHU 1909</title>','''<title>南湖 1909 · 中国矿业大学南湖校区开放世界</title>
- <meta name="description" content="骑车穿过林荫道，沿着镜湖看晚霞，坐一班夜间校园小巴。无需登录，在浏览器中自由探索南湖校区。">
+ html=replace(html,'<title>南湖 1909 · NANHU 1909</title>','''<title>南湖 1909 · 中国矿业大学南湖校园开放世界</title>
+ <meta name="description" content="骑车穿过林荫道，沿着镜湖看晚霞，坐一班夜间校园小巴。无需登录，在浏览器中自由探索南湖校园。">
  <link rel="apple-touch-icon" href="assets/favicon.png">''')
  html=replace(html,'<div id="bar"><div></div></div>','''<div id="bar"><div></div></div>
      <span id="netStatus">首次加载建议使用 Wi-Fi</span>''')

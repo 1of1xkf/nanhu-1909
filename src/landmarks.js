@@ -6,6 +6,22 @@ import {packed,bytes} from './landmarkData.js'
 function checkLayout(data,q){
  const {cfg,groups}=data,t=cfg.navigation.terrain
  if(cfg.palette.length+cfg.contacts.slots.length!==q.first||t.step!==8||t.cols!==295||t.rows!==295)return false
+ const corner=q.metrics?.lixing?.corner
+ if(corner){
+   const rows=cfg.navigation.blocks[corner.block]
+   if(!rows||rows[0].length!==corner.count||rows[2]!==10.2||rows[0][corner.at].some((v,i)=>Math.abs(v-corner.original[i])>.001))return false
+ }
+ for(const school of [q.metrics?.boxue,q.metrics?.haoxue]){
+   if(!school)continue
+   for(const [id,x,y,a,b] of school.check){
+     const box=cfg.navigation.blocks[id]
+     if(!box||box[0][0][0]!==x||box[0][0][1]!==y||box[1]!==a||box[2]!==b)return false
+   }
+   for(const [id,...row] of school.wallCheck){
+     const line=cfg.navigation.walls[id]
+     if(!line||row.some((x,j)=>x!==line[j]))return false
+   }
+ }
  for(const g of q.groups)if(g.proxyOf&&!groups.some(h=>h.proto&&h.name===g.proxyOf))return false
  for(const row of q.edits){
   const g=groups[row.i]
@@ -70,6 +86,27 @@ export function gradeAndPlant(cfg,q){
  }
  nav.siteRise=rise
  nav.siteRoutes=q.walk
+ // Only the part of the former workshop podium above the new west terrace
+ // is recessed. Keep the original block index and all other collision ids.
+ const corner=q.metrics?.lixing?.corner
+ if(corner)nav.blocks[corner.block][0].splice(corner.at,1,...corner.replacement)
+ const school=q.metrics?.boxue
+ if(school){
+   // Same indexing convention as the parking release: keep the original
+   // mapper's block / wall ranges stable for all existing seat identities.
+   for(const i of school.release)nav.blocks[i][1]=nav.blocks[i][2]=9999
+   for(const i of school.walls)nav.walls[i][5]=nav.walls[i][6]=9999
+   cfg.boxue=school
+ }
+ const lab=q.metrics?.haoxue
+ if(lab){
+   for(const [i] of lab.check)nav.blocks[i][1]=nav.blocks[i][2]=9999
+   for(const [i] of lab.wallCheck)nav.walls[i][5]=nav.walls[i][6]=9999
+   for(const rows of [cfg.views,nav.views])for(const view of rows||[]){
+     if(view.name==='基础实验楼')view.name='好学楼'
+     if(view.name==='实验教学区'&&view.description)view.description=view.description.replace('基础实验楼','好学楼')
+   }
+ }
  for(const [kind,entries] of Object.entries(q.nav))nav[kind].push(...entries)
  for(const light of cfg.lights||[]){
   const p=light.pos
@@ -112,7 +149,8 @@ export async function finishLandmarks(data,lite){
   }
   g.geo=geometry(g,body)
   if(g.smooth)g.geo.computeVertexNormals()
-  data.groups.push(g)
+  if(g.module==='boxue-prop')(data.classFurniture??=[]).push(g.geo)
+  else data.groups.push(g)
  }
  data.siteLampCount=q.lights?.length||0
  data.changes=q.metrics

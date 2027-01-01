@@ -127,5 +127,36 @@ save('crossings',ev("""()=>{
  }
  return records
 }"""))
+save('lixing',ev("""()=>{
+ const details=game.data.changes.lixing
+ if(details?.treads!==32||details.inscription.length!==3)throw Error('west wing data')
+ const rot=-27*Math.PI/180,c=Math.cos(rot),d=Math.sin(rot)
+ const xy=(a,b)=>({x:-595+a*c-b*d,y:-617+a*d+b*c})
+ const route=[[101.1,49.28],[109.76,49.28],[109.76,37.66],[108.96,37.66],
+              [108.96,49.28],[101.09,49.28],[101.09,36.62],[104.2,34.7]]
+ game.enter(0,{...xy(101.1,36.74),hour:14.51,yaw:-rot,pitch:-.1})
+ hud.firstKeys=null
+ const hero=s.player,z0=hero.z,advance={...keysOff,y:1,walk:true}
+ let n=0,high=z0,peak=0,reached=[]
+ for(const [a,b]of route){
+  const {x,y}=xy(a,b)
+  let i=0
+  while(Math.hypot(hero.x-x,hero.y-y)>.123&&i<580){
+   const z=hero.z
+   s.cam.yaw=Math.atan2(x-hero.x,y-hero.y)
+   s.tick(1/60,advance);i++;n++
+   if(n%32===0)game.render(1/60,keysOff,false)
+   if(s.mode!=='walk'||!Number.isFinite(s.ground.valid(hero.x,hero.y,hero.z))||!s.cam.frame.pos.every(Number.isFinite))throw Error('west stair support')
+   high=Math.max(high,hero.z)
+   peak=Math.max(peak,Math.abs(z-hero.z))
+  }
+  if(i>=580)throw Error('stair obstruction '+[a,b,hero.x,hero.y,hero.z])
+  reached.push(+hero.z.toFixed(4))
+ }
+ if(high-z0<4.95||Math.abs(hero.z-z0)>.13||peak>.18)throw Error('uneven landing '+[z0,high,hero.z,peak])
+ s.timeOfDay(19.45)
+ game.render(1/60,keysOff,false)
+ return {frames:n,rise:high-z0,peakStep:peak,reached,extraTriangles:details.added-details.removed}
+}"""))
 save('gl',ev('()=>e.r.getContext().getError()'))
 assert result['gl']==0 and not p.errors

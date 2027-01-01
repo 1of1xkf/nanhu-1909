@@ -1,5 +1,6 @@
 import {PI,TAU,sin,cos,damp,max,min,abs,clamp,mix,smooth,sq} from './kit.js'
 import {world} from './paths.js'
+import {locate,miniPlan} from './boxueGuide.js'
 import {dist2} from './ground.js'
 import {textTime,period,solar} from '../campus/solar.js'
 
@@ -7,7 +8,11 @@ const ui='"Microsoft YaHei UI","PingFang SC",sans-serif'
 const gold='#f7e5ae'
 const white='#fffef9'
 const T=TAU
+const labName=world.map.find(row=>row[3]==='g_base_lab')?.[1]||'好学楼'
 const locations=[
+ [420,111,29,labName],[408,92,22,labName],[449,108,23,labName],[477,84,30,labName],
+ [497,48,30,labName],[445,55,27,'实验楼内院'],[391,58,23,'前沿科学中心'],
+ [415,19,24,'前沿科学中心'],[457,-7,30,'前沿科学中心'],[414,144,20,labName],
  [-203,-377,34,'不显山'],[-195,-403,26,'不显山'],[-187,-427,19,'不显山 · 同功亭'],[-188,-450,24,'不显山'],
  [-181,182,24,'图书馆 · 南侧'],[-153,140,31,'图书馆 · 报告厅'],
  [-173,230,52,'图书馆'],[-119,183,69,'图书馆'],[-65,172,52,'图书馆 · 阅览区'],[-99,110,31,'钟楼'],
@@ -27,7 +32,7 @@ function area(p,s){
   if(p.y<551&&level>4.64&&level<12.31)return '自然陈列馆'
   if(Math.hypot(p.x-343.21,p.y-539.68)<19.12)return '光明使者广场'
  }
- let name='南湖校区',a=1e8
+ let name='南湖校园',a=1e8
  for(let [x,y,r,word] of locations){
   const d=sq(x-p.x)+sq(y-p.y)
   if(d<r*r&&d<a){name=word;a=d}
@@ -45,7 +50,7 @@ function area(p,s){
    if(d<l&&(d<sq(width*.5+.82)||d<sq(28)&&a===1e8)){l=d;name=word}
   }
  }
- if(name==='南湖校区'){
+ if(name==='南湖校园'){
   if(p.x< -445&&p.x>-716&&p.y>-484&&p.y<330)name=p.y< -224?'梅苑':p.y<66?'松苑':'桃苑'
   else if(p.x< -29&&p.x>-367&&p.y>-291&&p.y<40)name='博学楼群'
   else if(p.x>71&&p.x<538&&p.y>8&&p.y<587)name='学院区'
@@ -73,21 +78,36 @@ function arrow(g,x,y,yaw,k=1,color='#16796c'){
  g.lineJoin='round';g.lineWidth=2.27;g.strokeStyle=white;g.fillStyle=color
  glow(g,2.4);g.stroke();clean(g);g.fill();g.restore()
 }
-function map(g,x,y,r,d,s,focus,c,mini){
+function map(g,x,y,r,d,s,focus,c,mini,indoor){
  g.save();g.translate(x,y)
  glow(g,8);dot(g,0,0,r+2.1,'#f9f3dfe8')
  clean(g);dot(g,0,0,r+.48,'#1f322ef5')
  dot(g,0,0,r-.71,'#d4ded0')
- const yaw=c.yaw,area=r/(s.mode==='drive'||s.mode==='passenger'?128:s.cam.flying?min(444,121+focus.z*.62):s.mode==='ride'?98:75)
+ const yaw=c.yaw,area=r/(indoor?24:s.mode==='drive'||s.mode==='passenger'?128:s.cam.flying?min(444,121+focus.z*.62):s.mode==='ride'?98:75)
  const p=d.cfg.locator,span=p.x1-p.x0,art=d.plan
  g.save();g.clip()
  g.rotate(-yaw);g.scale(area,area)
  const kx=p.x0-focus.x,ky=focus.y-p.y1
  g.drawImage(art,kx,ky,span,span)
+ if(indoor)miniPlan(g,indoor,focus)
  g.restore()
  g.save();g.beginPath();g.arc(0,0,r-1,0,T);g.clip()
  g.fillStyle='#d6e7da14';g.fillRect(-r,-r,r*2,r*2)
  const h=cos(yaw),k=sin(yaw)
+ // Anchor the name to the taller laboratory wing. Leave the compass,
+ // centre arrow and circular map edge clear, even when rotating on foot.
+ if(!indoor){
+  const dx=(434.12-focus.x)*area,dy=(102.5-focus.y)*area
+  const u=dx*h-dy*k,t=-dx*k-dy*h,size=mini?9.1:10.2,w=1.58*size
+  if(sq(abs(u)+w)+sq(abs(t)+6)<sq(r-2)&&(abs(u)>w+9||abs(t)>18)
+    &&(abs(u+(r-9)*k)>w+8||abs(t+(r-9)*h)>13)){
+   g.save()
+   g.textBaseline='middle';g.textAlign='center';g.font='700 '+size+'px '+ui
+   g.strokeStyle='#fffdf3f2';g.lineWidth=2.7;g.lineJoin='round'
+   g.strokeText(labName,u,t)
+   g.fillStyle='#394f47';g.fillText(labName,u,t);g.restore()
+  }
+ }
  const mark=(v,kind)=>{
   let dx=(v.x-focus.x)*area,dy=(v.y-focus.y)*area
   if(dx*dx+dy*dy>sq(r-3.56)||dx*dx+dy*dy<sq(8)||abs(focus.z-v.z)>8.65)return
@@ -193,12 +213,18 @@ export class HUD{
   if(!this.visible)return
   const compact=w<774||h<542
   const p=s.cam.flying?{x:c.pos[0],y:c.pos[1],z:c.pos[2],yaw:c.yaw}:s.focus
-  if(dist2(p,this.prev)>5){this.name=area(p,s);this.prev.x=p.x;this.prev.y=p.y}
+  const indoor=!s.cam.flying&&locate(this.data.cfg.boxue,p)
+  if(indoor){
+   this.name=indoor.caption+' · '+indoor.k+'F'
+   this.prev.x=-1e5
+  }else if(dist2(p,this.prev)>5){
+   this.name=area(p,s);this.prev.x=p.x;this.prev.y=p.y
+  }
   const r=compact?42:mobile?56:62,left=compact?26:36,x=left+r,y=mobile?left+r:h-37-r
   const a=g.createRadialGradient(x,y,2,x,y,compact?170:236)
   a.addColorStop(0,'rgba(3,15,18,.415)');a.addColorStop(1,'rgba(1,8,11,0)')
   g.fillStyle=a;g.fillRect(0,y-244,367,490)
-  map(g,x,y,r,this.data,s,p,c,compact)
+  map(g,x,y,r,this.data,s,p,c,compact,indoor)
   g.save();glow(g,3)
   text(g,'© OpenStreetMap contributors',left-3,y+r+16,compact?8.8:9.9,400,'#f9f7efd9','left','Arial')
   const tx=x+r+20,ty=mobile?y-2:y+17

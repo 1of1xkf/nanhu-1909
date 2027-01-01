@@ -12,7 +12,7 @@ def collect(source):
  current=json.loads((R/'campus.current.json').read_bytes())
  tag=current['tag']
  assets=json.loads((R/'assets/manifest.js').read_text(encoding='utf8').split('=',1)[1].strip().strip(';'))
- selected=['index.html','一键启动.cmd','操作说明.md','素材与署名.md']
+ selected=['index.html','一键启动.cmd','操作说明.md','素材与署名.md','交付/博学楼/楼层导览.html']
  portable=['cover.jpg','wind.svg','student.js','heroSkin.js','heroHair.js','heroWear.js','interface.css','foley.js','nanhu.js','manifest.js','water.js','THREE-LICENSE.txt','favicon.png','arrive.jpg','资料与署名.txt','地理数据.zip','outer-data.zip']
  selected+=['assets/'+k for k in portable]+['assets/'+p['id']+'.js' for p in assets]
  if source:

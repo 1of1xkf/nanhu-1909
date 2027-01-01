@@ -178,7 +178,7 @@ class Draw:
     def output(self,buf):
         vals=np.array(list(self.vertices),dtype=np.int32)
         lo=vals.min(axis=0)[:3]/[4096,4096,8192];hi=vals.max(axis=0)[:3]/[4096,4096,8192]
-        d=dict(offset=len(buf),n=len(vals),t=len(self.index),kind=self.kind,detail=self.detail,module='nanhu',name=self.name,
+        d=dict(offset=len(buf),n=len(vals),t=len(self.index),kind=self.kind,detail=self.detail,module=getattr(self,'module','nanhu'),name=self.name,
             category='object',flow=False,proto=False,smooth=getattr(self,'smooth',False),lo=lo.tolist(),hi=hi.tolist(),clipped=self.clipped)
         if hasattr(self,'proxy'):
             d.update(proto=True,proxyOf=self.proxy,category='grass')

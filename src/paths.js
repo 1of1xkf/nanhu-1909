@@ -1,5 +1,8 @@
 import world from './data_world.js'
 import {cos,sin,atan2,hypot,abs,min,max,sq,sqrt,mix,clamp,TAU,PI,wrap,smooth} from './kit.js'
+// Retain the original feature ID when importing a new campus snapshot.
+const lab=world.map.find(row=>row[3]==='g_base_lab'&&row[1]==='基础实验楼')
+if(lab)lab[1]='好学楼'
 export {world}
 const d=(a,b)=>hypot(a[0]-b[0],a[1]-b[1])
 const point=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t)]

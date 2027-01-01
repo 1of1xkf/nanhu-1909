@@ -1,10 +1,10 @@
 # 南湖 1909 · NANHU 1909
 
-**[在线游玩](https://cumt-university-1909.yummy-fern-1791.chatgpt.site/)**　·　[GitHub Pages](https://1of1xkf.github.io/nanhu-1909/)　·　[下载游戏源码包](https://github.com/1of1xkf/nanhu-1909/releases/download/map-v59.1/Nanhu-1909-Game-Source.zip)　·　[校园与角色工程](https://github.com/1of1xkf/nanhu-1909/releases/tag/source-v59)　·　[操作说明](操作说明.md)　·　[素材与署名](素材与署名.md)
+**[在线游玩](https://cumt-university-1909.yummy-fern-1791.chatgpt.site/)**　·　[GitHub Pages](https://1of1xkf.github.io/nanhu-1909/)　·　[下载游戏源码包](https://github.com/1of1xkf/nanhu-1909/releases/download/map-v59.2/Nanhu-1909-Game-Source.zip)　·　[校园与角色工程](https://github.com/1of1xkf/nanhu-1909/releases/tag/source-v59)　·　[操作说明](操作说明.md)　·　[素材与署名](素材与署名.md)
 
-这是中国矿业大学南湖校区第三人称开放世界游戏的源码分支。包含游戏逻辑、Three.js 渲染、着色器、离线场景、人物原模与贴图、动作、音效、测试和网页构建工具。校园模型采用 V59，游戏包含写实主角、鹿园动物、镜湖天鹅和调整后的环境风声。
+这是中国矿业大学南湖校园第三人称开放世界游戏的源码分支。包含游戏逻辑、Three.js 渲染、着色器、离线场景、人物原模与贴图、动作、音效、测试和网页构建工具。校园模型采用 V59，游戏包含写实主角、鹿园动物、镜湖天鹅和调整后的环境风声。
 
-本次更新在 V59 校园上精修了东门校徽、校名与通道，不显山地形、小径及同功亭周边，以及图书馆南侧的下广场与钟楼。按 **N** 打开出发点列表，末尾可直接选择这四处。已保存的位置和设置保留在原浏览器、原网址下。
+本次更新重建了行健楼北侧的好学楼外立面。按 **N → 好学楼** 从斑马线出发，穿过玻璃连廊下的柱廊前往内院。新版还更新了力行楼，开放了博学一至五楼的室内和分层导览。已保存的位置和设置保留在原浏览器、原网址下。
 
 ![从镜湖望向图书馆](assets/cover.jpg)
 
@@ -46,6 +46,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 | 交通、骑行、行人 | [transport.js](src/transport.js)、[cycles.js](src/cycles.js)、[life.js](src/life.js) |
 | 镜湖、鹿园、天气 | [swans.js](src/swans.js)、[yard.js](src/yard.js)、[weather.js](src/weather.js) |
 | 东门、不显山与图书馆 | [场景修改及烘焙说明](tools/landmarks/README.md)、[引入地图数据](src/landmarks.js)、[路线检查](tests/landmarks.js) |
+| 好学楼与力行楼 | [好学楼参考资料与建模](tools/landmarks/haoxue/SOURCES.md)、[好学楼通行测试](tests/haoxue.js)、[力行楼](tools/landmarks/lixing.py) |
+| 博学楼 | [室内与推定范围](tools/landmarks/boxue/SOURCES.md)、[导览逻辑](src/boxueGuide.js)、[室内测试](tests/boxue.js) |
 | 校园渲染与地图 | [campus](campus)、[assets](assets)、[地图同步](tools/update_campus.py) |
 | 人物原模和贴图 | [models/human](models/human)、[models/hero](models/hero)、[角色制作说明](写实主角开发说明.md) |
 | 动捕和拟音 | [BVH 数据](work/motion)、[原始 WAV](work/sound)、[步态采样](tools/gait.py)、[音效处理](tools/foley.py) |

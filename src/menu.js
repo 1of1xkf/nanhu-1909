@@ -1,4 +1,5 @@
 import {spots} from './simulation.js'
+import {teachingMenu,locate,labelFor,enterRoom} from './boxueGuide.js'
 import {outfits} from './people.js'
 import {moments,textTime} from '../campus/solar.js'
 import {PI,TAU,sin,cos,abs,min,max,clamp,offset,atan2} from './kit.js'
@@ -23,7 +24,7 @@ const manual=[
  ['快调时间 / 打开出发点','[ ] N'],['附近取车','T'],['切换音效 / 暂停','K Esc']
 ]
 const inventory=[['ebike','电动车','薄荷绿 · 踏板车'],['share','共享单车','城市蓝 · 车筐'],['cycle','普通自行车','陶土红 · 通勤车'],['car','轿车','珍珠白 · 四门'],['bus','校园小巴','南湖环线 · 驾驶位']]
-const titles={quick:'摄影与快捷操作',travel:'从哪里出发',character:'人物',garage:'附近取车',settings:'时间与环境',guide:'操作说明',credits:'关于南湖'}
+const titles={quick:'摄影与快捷操作',travel:'从哪里出发',teaching:'博学楼',character:'人物',garage:'附近取车',settings:'时间与环境',guide:'操作说明',credits:'关于南湖'}
 export function titleShot(t,aspect){
  const a=.207*t
  const w=aspect<1?1:0
@@ -34,6 +35,11 @@ export class Menu{
  constructor(app){
   this.app=app;this.s=app.s;this.section='';this.title=true;this.prevIndex=0;this.pos=0;this.changed=true;this.spin=0;this.hovering=false
   this.faceView=1;this.approach=1;this.rotation=.128;this.drag=null
+  // The optional local guide can nominate an existing room. Never take a
+  // coordinate from a URL, auto-start a visit or touch an existing save.
+  const params=new URLSearchParams(location.search),id=params.get('boxue')
+  if(id)this.destination=this.s.ground.cfg.boxue?.rooms.find(r=>
+     r.id===id&&r.level===Number(params.get('floor')))
   const zone=elem('','fitting')
   zone.id='fitting'
   zone.title='拖动旋转人物，滚轮缩放'
@@ -58,7 +64,7 @@ export class Menu{
   zone.onwheel=ev=>{ev.preventDefault();this.setPortrait(clamp(this.faceView-ev.deltaY*.0016,0,1))}
   zone.append(bar)
   $('menu').appendChild(zone)
-  $('back').onclick=()=>this.home()
+  $('back').onclick=()=>this.back()
   this.home()
  }
  setPortrait(view){
@@ -85,6 +91,12 @@ export class Menu{
   const list=Array.from(host.children)
   for(let [i,b]of list.entries())b.onpointermove=()=>{if(!this.section)this.assign(i)}
  }
+ back(){
+  if(this.section!=='teaching')return this.home()
+  const {no,level}=this.academy||{}
+  this.academy=level?{no}:{}
+  this.go(no?'teaching':'travel')
+ }
  home(){
   const x=this.app,now=this.section
   $('home').hidden=false;$('section').hidden=true
@@ -100,7 +112,10 @@ export class Menu{
   }
   if(this.title){
    if(x.saved)add('继续漫游',()=>x.begin(x.saved.location||0,x.saved),textTime(x.saved.hour))
-   add('走进南湖',()=>x.begin(0),x.saved?'重新出发':'')
+   if(this.destination){
+    const room=this.destination
+    add('前往'+labelFor(room),()=>{this.destination=null;enterRoom(this,room)},room.level+' 层')
+   }else add('走进南湖',()=>x.begin(0),x.saved?'重新出发':'')
    add('选择出发点',()=>this.go('travel'))
    add('切换人物',()=>this.go('character'))
   }else{
@@ -210,8 +225,19 @@ export class Menu{
     pick('继续游戏','⟶',()=>x.resume())
     break
    }
-   case 'travel':
-    for(let [i,place]of spots.entries())pick(place.name,place.sub,()=>x.begin(i),!this.title&&s.location===i)
+   case 'travel':{
+    const teaching=!this.title&&locate(s.ground.cfg.boxue,s.focus)
+    for(let [i,place]of spots.entries()){
+     pick(place.name,place.sub,()=>x.begin(i),!this.title&&!teaching&&s.location===i)
+     if(i===7&&s.ground.cfg.boxue)pick('博学楼导览','博一至博五 · 按楼层找教室　›',()=>{
+      this.academy={}
+      this.go('teaching')
+     },!!teaching)
+    }
+    break
+   }
+   case 'teaching':
+    teachingMenu(this,pick,$('heading'))
     break
    case 'character':{
     this.setPortrait(1);this.approach=1;this.rotation=.129;this.appearanceAt=0
@@ -294,7 +320,7 @@ export class Menu{
    this.rotation+=k==='ArrowLeft'?-.153:.153;this.changed=true;return true
   }
   if(k==='Escape'||k==='KeyM'||k==='Backspace'){
-   if(this.section)this.home()
+   if(this.section)this.back()
    else if(!this.title)this.app.resume()
    return true
   }

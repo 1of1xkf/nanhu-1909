@@ -61,6 +61,21 @@ function path(name,pts,step=.062){
  }
  report.walk.push({name,length:+len.toFixed(2),samples:n,faults:errs,range:[+minZ.toFixed(3),+maxZ.toFixed(3)],maxStep:+mx.toFixed(4),peakGrade:+peakRate.toFixed(3)})
 }
+// West entrance of Lixing. Walk up from grade and back down, using the
+// previous height at each step so a gap in support cannot pass unnoticed.
+const lx=(x,y)=>[-595+cos(27*PI/180)*x+sin(27*PI/180)*y,-617-sin(27*PI/180)*x+cos(27*PI/180)*y]
+const lettering=q.metrics.lixing.inscription
+assert.equal(lettering.length,3)
+for(const [i,[x,y,z]] of lettering.entries()){
+ assert(hypot(x-lx(107.117,30.37)[0],y-lx(107.117,30.37)[1])<.005)
+ assert(abs(z-[29.0706,26.0006,22.9206][i])<.002)
+}
+path('力行楼西侧露台往返',[[101.1,36.5],[101.1,49.27],[109.6,49.27],[109.6,37.52],[108.6,37.52],[108.6,49.29],[101.08,49.29],[101.08,36.45]].map(p=>lx(...p)),.04)
+const terrace=report.walk.at(-1)
+if(terrace.range[1]-terrace.range[0]<4.95||terrace.maxStep>.16)issue('terrace support',terrace)
+path('力行楼门前人行道',[[95.4,32.98],[104.35,32.98],[104.35,35.8]].map(p=>lx(...p)))
+path('力行楼前庭通行',[[100,64],[150,64]].map(p=>lx(...p)))
+path('力行楼架空连廊下方',[[122,59],[122,48]].map(p=>lx(...p)))
 path('不显山至亭前',[[-210.91,-370.08],[-207.86,-371.19],[-205.87,-373.08],[-205.12,-377.06],[-204.53,-382.12],[-201.82,-387.2],[-199.28,-393.75],[-195.84,-398.88],[-193.09,-401.61],[-190.21,-406.81],[-187.74,-409.63],[-187.,-411.4],[-187,-422.05]])
 path('亭前台阶',[[-187,-421.9],[-187,-426]])
 path('亭后台阶',[[-187,-445],[-187,-428.16]])
@@ -107,7 +122,7 @@ for(const [x,y,z] of q.metrics.southSeats){
 let park=g.parked.filter(v=>g.hit(v)||g.parked.some(q=>v!==q&&overlap(v,q)))
 if(park.length)issue('parked',park.slice(0,5).map(v=>[v.x,v.y,v.z,v.type]))
 report.cars=g.parked.length;report.parkedIssues=park.length
-// Inventory pre-authored NPC lanes in the three work areas at near-player radius.
+// Inventory pre-authored NPC lanes in the four work areas at near-player radius.
 const invalid=[]
 let samples=0,origins=0
 for(const p of s.life.paths){
@@ -115,7 +130,7 @@ for(const p of s.life.paths){
  for(let k=0;k<p.a.length;k+=4){
   const [x,y,z]=p.a.subarray(k,k+3)
   const ex=(x-338.51)*cos(rad)+(y+162.665)*sin(rad),ey=(y+162.665)*cos(rad)-(x-338.51)*sin(rad)
-  const active=abs(ex)<24&&abs(ey)<30||x>-228&&x<-150&&y<-360&&y>-475||x>-205&&x<-132&&y<215&&y>103
+  const active=abs(ex)<24&&abs(ey)<30||x>-228&&x<-150&&y<-360&&y>-475||x>-205&&x<-132&&y<215&&y>103||x>-495&&x<-413&&y>-673&&y<-554
   if(!active)continue
   samples++
   const h=g.valid(x,y,z),b=baseline.ground.valid(x,y,z-nav.data.siteRise(x,y))
