@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="nanhu-web" content="nanhu-dc8dbe245a7a.js">
+ <title>南湖 1909 · 中国矿业大学南湖校园开放世界</title>
+ <meta name="description" content="骑车穿过林荫道，沿着镜湖看晚霞，坐一班夜间校园小巴。无需登录，在浏览器中自由探索南湖校园。">
+ <link rel="apple-touch-icon" href="assets/favicon.png">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+ <meta name="theme-color" content="#182825">
+ <link rel="icon" href="assets/wind.svg" type="image/svg+xml">
+ <link rel="preload" href="assets/cover.jpg" as="image">
+ <link rel="stylesheet" href="assets/interface.css">
+</head>
+<body class="opening waiting">
+ <main id="game">
+  <canvas id="world" tabindex="-1" aria-label="南湖校园游戏画面"></canvas>
+  <div id="poster"></div>
+  <canvas id="hud"></canvas>
+  <div id="touch" aria-label="触屏操作" hidden>
+   <div id="stick"><span></span></div>
+   <button id="accel" data-hold="ShiftLeft">冲刺</button>
+   <button id="jump" data-hold="Space">跳</button>
+   <button id="use" data-key="KeyE">互动</button>
+   <button id="drive" data-key="KeyF">驾驶</button>
+   <div id="touchbar">
+    <button aria-label="菜单" data-key="KeyM"><svg viewBox="0 0 28 28"><path d="M5 7H23 M5 14H23 M5 21H23"/></svg></button>
+    <button aria-label="切换视角" data-key="KeyV"><svg viewBox="0 0 28 28"><path d="M4 21V25H9 M19 25H24V21 M24 8V4H19 M9 4H4V8 M3 14Q14 1 25 14Q14 27 3 14Z"/><circle cx="14" cy="14" r="3.5"/></svg></button>
+    <button aria-label="车铃或喇叭" data-key="KeyB" id="horn">铃</button>
+    <button aria-label="摄影与快捷操作" data-key="Quick"><svg viewBox="0 0 28 28"><g fill="currentColor" stroke="none"><circle cx="5" cy="14" r="2.1"/><circle cx="14" cy="14" r="2.1"/><circle cx="23" cy="14" r="2.1"/></g></svg></button>
+   </div>
+  </div>
+  <div id="shade"></div>
+  <section id="menu" aria-label="游戏菜单">
+   <div class="location" id="brand"><img src="assets/wind.svg" width="34" height="34" alt=""><span>中国矿业大学</span><i></i><span>南湖校园</span><span style="font:500 .88em Georgia,serif;letter-spacing:.06em">V59.2</span></div>
+   <div id="home" class="menu-body">
+    <div class="wordmark">
+     <h1>南湖 <span>1909</span></h1>
+     <div class="roman"><span>NANHU 1909</span></div>
+    </div>
+    <div id="progress" aria-live="polite">
+     <div><span id="loadingText">正在进入南湖</span><span id="loadingNum">0%</span></div>
+     <div id="bar"><div></div></div>
+     <span id="netStatus">首次加载建议使用 Wi-Fi</span>
+    </div>
+    <nav id="choices"></nav>
+   </div>
+   <div class="menu-body" id="section" hidden>
+    <button type="button" id="back"><svg viewBox="0 0 18 18"><path d="m10 3-6 6 6 6M4 9h13"/></svg> 返回</button>
+    <h2 id="heading"></h2>
+    <div class="content" id="content"></div>
+   </div>
+   <div id="legend"></div>
+   <div id="edition">徐州　<span>34°12′ N　117°08′ E</span></div>
+  </section>
+  <aside id="prompt" aria-live="polite"></aside>
+  <div id="snap"></div>
+  <div id="veil"></div>
+  <dialog id="problem">
+   <h2>暂时没能进入校园</h2>
+   <p id="why"></p>
+   <button onclick="location.reload()">重新载入</button>
+  </dialog>
+ </main>
+ <script>
+ if('serviceWorker' in navigator&&window.isSecureContext){
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+ }
+ function loadFailed(){
+  document.getElementById('why').textContent='游戏程序加载中断，请检查网络后重新载入。'
+  document.getElementById('problem').showModal()
+ }
+ </script>
+ <script src="assets/nanhu-dc8dbe245a7a.js" onerror="loadFailed()"></script>
+ </body>
+</html>
